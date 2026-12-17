@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disquito para eventos · Bodas, XV años y graduaciones</title>
+<meta name="description" content="Disquitos como recuerdo de boda, XV años o graduación, con el nombre y la fecha de tu fiesta y la canción que quieras. Desde 30 piezas. Pide tu cotización.">
+<meta name="theme-color" content="#131419">
+<link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun.css">
+<style>
+.foto{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.foto img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.lista{list-style:none;margin-top:22px;display:grid;gap:12px}
+.lista li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:#D6D3CC}
+.lista li::before{content:"";width:12px;height:12px;margin-top:6px;border-radius:50%;background:conic-gradient(var(--rosa),var(--cielo),var(--menta),var(--amarillo),var(--rosa));box-shadow:0 0 0 3px rgba(19,20,25,1),0 0 0 4px var(--linea)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font:500 14px var(--sans);color:var(--tenue);transition:.2s}
+.chips input:checked+span{background:var(--amarillo);border-color:var(--amarillo);color:var(--tinta)}
+.chips input:focus-visible+span{outline:2px solid var(--amarillo);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="luces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<header>
+  <a class="logo" href="../"><img src="../img/icono.svg" alt="" width="28" height="31"><span>Disquit<b>o</b></span></a>
+  <a class="volver" href="../#discos">← Todos los precios</a>
+</header>
+<main>
+  <p class="hud">[edición especial] <b>eventos</b> / desde 30 piezas</p>
+  <h1>El recuerdo que <em>sí suena</em></h1>
+  <p class="bajada">Para bodas, XV años y graduaciones: cada invitado se lleva un Disquito con el nombre y la fecha de la fiesta, y al acercarlo al celular suena la canción que escojan.</p>
+
+  <div class="rejilla">
+    <form class="panel" id="forma" autocomplete="off">
+      <div class="campo">
+        <label>¿Qué celebran?</label>
+        <div class="chips" role="radiogroup">
+          <label><input type="radio" name="tipo" value="Boda" checked><span>Boda</span></label>
+          <label><input type="radio" name="tipo" value="XV años"><span>XV años</span></label>
+          <label><input type="radio" name="tipo" value="Graduación"><span>Graduación</span></label>
+          <label><input type="radio" name="tipo" value="Bautizo"><span>Bautizo</span></label>
+          <label><input type="radio" name="tipo" value="Empresa"><span>Empresa</span></label>
+          <label><input type="radio" name="tipo" value="Otro"><span>Otro</span></label>
+        </div>
+      </div>
+      <div class="dos">
+        <div class="campo"><label for="fecha">Fecha del evento</label><input id="fecha" type="date"></div>
+        <div class="campo"><label for="piezas">¿Cuántas piezas?</label><input id="piezas" type="number" min="30" step="5" value="50" inputmode="numeric"><small>Mínimo 30</small></div>
+      </div>
+      <div class="campo"><label for="nombres">Nombres o texto de la portada</label><input id="nombres" maxlength="60" placeholder="Mariana &amp; Diego · 20.03.27"></div>
+      <div class="campo"><label for="cancion">Canción del evento</label><input id="cancion" maxlength="80" placeholder="La del primer baile, el vals, la de la generación…"></div>
+      <div class="campo"><label for="colores">Colores o estilo (opcional)</label><input id="colores" maxlength="80" placeholder="Dorado y blanco, la foto de la invitación…"></div>
+      <div class="acciones"><button class="boton lleno" type="submit">Copiar y pedir cotización →</button></div>
+      <p class="ok" id="ok" role="status"></p>
+      <p class="nota">Copiamos tus datos para que solo los pegues en el mensaje de Instagram. El precio depende de las piezas y del diseño: te lo mandamos por ahí.</p>
+    </form>
+
+    <div>
+      <figure class="foto"><img src="../img/regalo.webp" alt="Dos Disquitos en una caja de regalo con papel china" width="558" height="755" loading="lazy"></figure>
+      <ul class="lista">
+        <li>Portada con el diseño de tu fiesta: nombres, fecha o la foto de la invitación.</li>
+        <li>Una sola canción para todos, grabada en el chip de cada pieza.</li>
+        <li>Pídelo con tiempo: entre más piezas, más días de armado a mano.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+<footer>© 2026 Disquito · Guadalajara · <a href="https://www.instagram.com/disquito.gdl/" target="_blank" rel="noopener">@disquito.gdl</a></footer>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const piezas = $('piezas');
+  piezas.addEventListener('change', () => { if (Number(piezas.value) < 30) piezas.value = 30; });
+  $('forma').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (Number(piezas.value) < 30) piezas.value = 30;
+    const tipo = document.querySelector('input[name=tipo]:checked').value;
+    const f = $('fecha').value ? new Date($('fecha').value + 'T12:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) : 'por definir';
+    const txt = 'Hola, quiero cotizar Disquitos para un evento.\n'
+      + 'Evento: ' + tipo + '\nFecha: ' + f + '\nPiezas: ' + piezas.value + '\n'
+      + 'Portada: ' + ($('nombres').value.trim() || 'por definir') + '\n'
+      + 'Canción: ' + ($('cancion').value.trim() || 'por definir') + '\n'
+      + ($('colores').value.trim() ? 'Estilo: ' + $('colores').value.trim() + '\n' : '');
+    try { await navigator.clipboard.writeText(txt); $('ok').textContent = '✓ Datos copiados. Pégalos en el mensaje de Instagram.'; }
+    catch (err) { $('ok').textContent = 'Copia esto: ' + txt.replace(/\n/g, ' · '); }
+    window.open('https://ig.me/m/disquito.gdl', '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>

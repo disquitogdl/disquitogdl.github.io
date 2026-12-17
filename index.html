@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disquito · Tu disco favorito, hecho llavero</title>
+<meta name="description" content="Disquito: llaveros en forma de mini CD con tu disco favorito o tu propia foto de portada. Se abre como un CD de verdad y, al acercar el celular, suena tu canción. Hechos a mano en Guadalajara.">
+<meta property="og:title" content="Disquito · Tu disco favorito, hecho llavero">
+<meta property="og:description" content="Mini CD llavero con chip: lo acercas al celular y suena tu canción. Hechos a mano en Guadalajara.">
+<meta property="og:image" content="https://disquitogdl.github.io/img/og.jpg">
+<meta property="og:url" content="https://disquitogdl.github.io/">
+<meta name="theme-color" content="#131419">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Disquito: tinta del vinilo, amarillo de la etiqueta, coral y el tornasol del CD.
+   El show de láser es el de un concierto: arranca en abanico y luego los haces se mueven con el scroll. */
+:root{
+  color-scheme:dark;
+  --tinta:#131419;
+  --amarillo:#F2B935;
+  --coral:#FF6B5A;
+  --rosa:#F6CDFA; --menta:#CBF9DA; --cielo:#BDEEFF;
+  --texto:#F4F1EA;
+  --tenue:#9C9AA6;
+  --linea:rgba(242,185,53,.2);
+  --rgb-acento:242,185,53; --rgb-coral:255,107,90; --rgb-base:19,20,25; --rgb-rosa:246,205,250;
+  --cuerpo:#D6D3CC; --hover:#1a1b22;
+  --display:'Anton', Impact, 'Arial Narrow', sans-serif;
+  --sans:'Space Grotesk', system-ui, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;background:var(--tinta)}
+body{background:var(--tinta);color:var(--texto);font-family:var(--sans);line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+::selection{background:var(--amarillo);color:var(--tinta)}
+
+/* ---------- escenario ---------- */
+#lasers{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.25) 30%,rgba(0,0,0,.25) 70%,#000 100%);
+  mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.25) 30%,rgba(0,0,0,.25) 70%,#000 100%)}
+#lasers.frente{-webkit-mask-image:none;mask-image:none;z-index:65}
+#humo{position:fixed;inset:-10%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(40% 30% at 50% 105%, rgba(var(--rgb-coral),.26), transparent 70%),
+    radial-gradient(30% 25% at 15% 0%, rgba(var(--rgb-acento),.09), transparent 70%),
+    radial-gradient(30% 25% at 85% 0%, rgba(var(--rgb-rosa),.10), transparent 70%);
+  animation:humo 18s ease-in-out infinite alternate}
+@keyframes humo{to{transform:translate3d(2%,-2%,0) scale(1.05)}}
+
+/* ---------- intro: el disco arranca y dispara las luces ---------- */
+#carga{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--tinta);transition:opacity .7s ease}
+#carga.fuera{opacity:0;pointer-events:none}
+#carga .cd{width:min(46vmin,340px);aspect-ratio:1;border-radius:50%;transform:scale(.2) rotate(0);opacity:0;
+  background:radial-gradient(circle,var(--tinta) 0 7%,#e6e6ea 7.5% 9.5%,rgba(255,255,255,.18) 10% 18%,transparent 18.5%),
+    conic-gradient(from 20deg,var(--rosa),var(--cielo),var(--menta),var(--amarillo),var(--coral),var(--rosa));
+  box-shadow:0 0 90px rgba(var(--rgb-rosa),.45);animation:arranca 1.5s cubic-bezier(.3,0,.2,1) forwards}
+#carga .cd::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,rgba(0,0,0,.06) 3px 4px)}
+@keyframes arranca{0%{opacity:0;transform:scale(.2) rotate(0)}30%{opacity:1}100%{opacity:1;transform:scale(1) rotate(900deg)}}
+#carga.vuela .cd{animation:vuela .7s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes vuela{from{transform:scale(1) rotate(900deg)}to{transform:scale(.3) translate(60vw,-10vh) rotate(1260deg);opacity:0}}
+#carga p{position:absolute;bottom:14vh;font:400 12px var(--mono);color:var(--tenue);letter-spacing:.2em;text-transform:uppercase}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* ---------- el disco que gira con el scroll ---------- */
+#tocadiscos{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:35;width:74px;height:74px;border:0;padding:0;background:none;cursor:pointer;opacity:0;transition:opacity .6s}
+#tocadiscos.on{opacity:1}
+#tocadiscos .aro{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--amarillo) calc(var(--p,0)*1turn),rgba(255,255,255,.1) 0);
+  -webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);filter:drop-shadow(0 0 6px rgba(var(--rgb-acento),.7))}
+#tocadiscos .cd{position:absolute;inset:7px;border-radius:50%;transform:rotate(var(--g,0deg));box-shadow:0 6px 20px rgba(0,0,0,.5);
+  background:radial-gradient(circle,var(--tinta) 0 8%,var(--amarillo) 8.5% 30%,transparent 30.5%),
+    conic-gradient(from 20deg,var(--rosa),var(--cielo),var(--menta),var(--amarillo),var(--coral),var(--rosa))}
+#tocadiscos .cd::after{content:"";position:absolute;left:46%;top:16%;width:8%;height:20%;border-radius:4px;background:rgba(255,255,255,.55)}
+#tocadiscos .txt{position:absolute;right:84px;top:50%;transform:translateY(-50%);font:600 11px var(--mono);color:var(--tenue);white-space:nowrap;background:rgba(var(--rgb-base),.85);padding:4px 8px;border-radius:6px;opacity:0;transition:opacity .2s}
+#tocadiscos:hover .txt{opacity:1}
+
+/* ---------- navegación ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  padding:calc(16px + env(safe-area-inset-top,0px)) clamp(16px,4vw,48px) 16px;background:linear-gradient(var(--tinta),rgba(var(--rgb-base),0))}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px var(--sans);text-decoration:none;letter-spacing:-.01em}
+.logo img{width:30px;height:auto}
+.logo b{color:var(--amarillo)}
+nav{display:flex;gap:clamp(12px,2.4vw,28px);font:500 14px var(--sans)}
+nav a{text-decoration:none;color:var(--tenue);transition:color .2s}
+nav a:hover{color:var(--amarillo)}
+#aviso{position:fixed;z-index:75;left:50%;transform:translateX(-50%);top:calc(70px + env(safe-area-inset-top,0px));width:min(520px,calc(100% - 32px));
+  padding:14px 16px;border-radius:10px;background:rgba(var(--rgb-base),.94);border:1px solid var(--amarillo);font:400 13px/1.5 var(--sans);
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#aviso[hidden]{display:none}
+#aviso button{font:600 13px var(--sans);background:var(--amarillo);color:var(--tinta);border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+
+/* ---------- secciones ---------- */
+main{position:relative;z-index:10}
+section{position:relative;padding:clamp(88px,13vh,150px) clamp(16px,6vw,96px)}
+.hud{font:400 12px var(--mono);color:var(--tenue);letter-spacing:.04em;margin-bottom:22px}
+.hud b{color:var(--amarillo);font-weight:600}
+h2{font:700 clamp(28px,3.4vw,46px)/1.1 var(--sans);letter-spacing:-.015em;margin-bottom:30px;text-wrap:balance;max-width:22ch}
+h2 em{font-style:normal;color:var(--amarillo)}
+[data-barrido] .contenido{clip-path:inset(0 0 100% 0);transition:clip-path 1.25s cubic-bezier(.65,0,.25,1)}
+[data-barrido].visto .contenido{clip-path:inset(0 0 0 0)}
+[data-barrido]::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:5;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--coral) 15%,var(--amarillo) 35%,#fff 50%,var(--amarillo) 65%,var(--coral) 85%,transparent);
+  box-shadow:0 0 18px 3px rgba(var(--rgb-acento),.55),0 0 60px 8px rgba(var(--rgb-coral),.2)}
+[data-barrido].visto::before{animation:barre 1.25s cubic-bezier(.65,0,.25,1) forwards}
+@keyframes barre{0%{top:0;opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
+
+/* ---------- hero ---------- */
+#inicio{overflow-x:clip;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:110px}
+.nombre{position:relative;margin:0 0 26px -.03em;font:400 clamp(74px,12.5vw,190px)/.86 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.nombre .l{display:inline-block;color:#2a2a33;text-shadow:none}
+.listo .nombre .l{animation:enciende .9s steps(1,end) forwards;animation-delay:calc(var(--i)*.11s)}
+@keyframes enciende{0%{color:#2a2a33}20%{color:var(--amarillo);text-shadow:0 0 18px rgba(var(--rgb-acento),.9)}30%{color:#2a2a33;text-shadow:none}45%{color:var(--amarillo);text-shadow:0 0 18px rgba(var(--rgb-acento),.9)}55%{color:#3a3a44;text-shadow:none}
+  100%{color:var(--texto);text-shadow:0 0 2px rgba(255,255,255,.4),0 0 26px rgba(var(--rgb-acento),.45)}}
+.listo .nombre .l.o{animation-name:enciendeO}
+@keyframes enciendeO{0%{color:#2a2a33}25%{color:var(--amarillo)}35%{color:#2a2a33}100%{color:var(--amarillo);text-shadow:0 0 30px rgba(var(--rgb-acento),.8)}}
+.sub{display:block;font:400 clamp(14px,1.6vw,20px)/1 var(--display);letter-spacing:.32em;color:var(--coral);margin-top:8px;text-transform:uppercase}
+.bajada{max-width:560px;font-size:clamp(18px,2vw,22px);color:var(--cuerpo)}
+.bajada strong{color:var(--texto);font-weight:500}
+.acciones{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.boton{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;transition:transform .2s,box-shadow .2s;cursor:pointer;border:0}
+.boton.lleno{background:var(--amarillo);color:var(--tinta)}
+.boton.lleno:hover{transform:translateY(-2px);box-shadow:0 0 28px 2px rgba(var(--rgb-acento),.45)}
+.boton.borde{border:1px solid var(--linea);background:transparent;color:var(--texto)}
+.boton.borde:hover{border-color:var(--amarillo);color:var(--amarillo)}
+.boton:focus-visible{outline:2px solid var(--amarillo);outline-offset:3px}
+
+/* la cajita con el disco asomándose (como el logo) */
+.escena{position:relative;justify-self:center;width:min(100%,430px);aspect-ratio:4/5}
+.escena .disco{position:absolute;top:6%;right:-14%;width:78%;aspect-ratio:1;border-radius:50%;animation:gira 7s linear infinite;
+  background:radial-gradient(circle,var(--tinta) 0 6%,#e6e6ea 6.5% 8.5%,rgba(255,255,255,.15) 9% 17%,transparent 17.5%),
+    conic-gradient(from 20deg,var(--rosa),var(--cielo),var(--menta),var(--amarillo),var(--coral),var(--rosa));
+  box-shadow:0 0 60px rgba(var(--rgb-rosa),.35)}
+.escena .disco::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,rgba(0,0,0,.05) 3px 4px)}
+.escena figure{position:absolute;left:0;bottom:0;width:82%;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 6px rgba(var(--rgb-base),.6)}
+.escena figure img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.escena .precio{position:absolute;left:-6%;top:14%;background:var(--coral);color:var(--tinta);font:700 15px/1.15 var(--sans);padding:12px 14px;border-radius:12px;transform:rotate(-6deg);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.escena .precio b{display:block;font:400 30px var(--display);letter-spacing:.02em}
+
+.aparece{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.listo .aparece{opacity:1;transform:none}
+.listo .aparece.d1{transition-delay:.9s}.listo .aparece.d2{transition-delay:1.1s}.listo .aparece.d3{transition-delay:1.3s}.listo .aparece.d4{transition-delay:.4s}
+
+/* ---------- pasos ---------- */
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;background:var(--linea);border:1px solid var(--linea)}
+.paso{background:var(--tinta);padding:0 0 26px;transition:background .3s;display:flex;flex-direction:column}
+.paso:hover{background:var(--hover)}
+.paso img{aspect-ratio:4/3;object-fit:cover;width:100%;margin-bottom:22px;filter:saturate(1.05)}
+.paso .num{font:600 12px var(--mono);color:var(--amarillo);padding:0 24px}
+.paso h3{font:700 22px/1.2 var(--sans);margin:10px 24px 8px}
+.paso p{color:var(--tenue);font-size:15.5px;padding:0 24px}
+
+/* ---------- detalles ---------- */
+.detalles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.detalles figure{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#1b1c22}
+.detalles img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .8s ease}
+.detalles figure:hover img{transform:scale(1.04)}
+.detalles figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(19,20,25,.92));font:700 17px/1.25 var(--sans)}
+.detalles figcaption small{display:block;font:400 13px/1.4 var(--sans);color:var(--cuerpo);margin-top:4px}
+.detalles .ancho{grid-column:1/-1}
+.detalles .ancho img{aspect-ratio:1200/488}
+@media (max-width:760px){.detalles{grid-template-columns:1fr 1fr}.detalles figure:first-child{grid-column:1/-1}.detalles figure:not(:first-child):not(.ancho) small{display:none}.detalles figcaption{font-size:15px}}
+
+/* ---------- discos (catálogo) ---------- */
+.discos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.tarjeta{position:relative;border:1px solid var(--linea);border-radius:16px;padding:26px 24px 24px;background:rgba(var(--rgb-base),.7);backdrop-filter:blur(4px);display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.tarjeta::before{content:"";position:absolute;right:-50px;top:-50px;width:130px;height:130px;border-radius:50%;opacity:.5;
+  background:radial-gradient(circle,var(--tinta) 0 12%,transparent 13%),conic-gradient(var(--rosa),var(--cielo),var(--menta),var(--amarillo),var(--rosa))}
+.tarjeta>*{position:relative;z-index:1}
+.tarjeta h3{font:700 22px/1.15 var(--sans);max-width:12ch}
+.tarjeta p{color:var(--tenue);font-size:15px}
+.tarjeta .cuanto{margin-top:auto;font:400 34px/1 var(--display);color:var(--amarillo);letter-spacing:.01em}
+.tarjeta .cuanto small{font:500 13px var(--sans);color:var(--tenue);letter-spacing:0;margin-left:6px}
+.tarjeta.top{border-color:var(--amarillo);box-shadow:0 0 40px rgba(var(--rgb-acento),.12)}
+.tarjeta a.mas{font:600 14px var(--sans);color:var(--amarillo);text-decoration:none;margin-top:6px}
+.tarjeta a.mas:hover{text-decoration:underline}
+.tarjeta .chip{align-self:flex-start;font:600 11px var(--mono);background:var(--amarillo);color:var(--tinta);padding:3px 8px;border-radius:99px}
+
+/* ---------- galería ---------- */
+.galeria-top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.flechas{display:flex;gap:8px;margin-bottom:30px}
+.flechas button{width:48px;height:48px;border-radius:50%;border:1px solid var(--linea);background:transparent;color:var(--texto);font-size:20px;cursor:pointer}
+.flechas button:hover{border-color:var(--amarillo);color:var(--amarillo)}
+.galeria{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.galeria figure{flex:0 0 min(78%,340px);scroll-snap-align:start;border-radius:14px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.1)}
+.galeria img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.galeria figcaption{position:absolute;left:10px;bottom:10px;font:600 12px var(--mono);background:rgba(var(--rgb-base),.82);padding:4px 8px;border-radius:6px}
+
+/* ---------- preguntas ---------- */
+.preguntas{border-top:1px solid var(--linea);max-width:900px}
+.preguntas details{position:relative;border-bottom:1px solid var(--linea)}
+.preguntas details::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--amarillo);box-shadow:0 0 12px var(--amarillo);transition:width .6s cubic-bezier(.65,0,.25,1)}
+.preguntas details:hover::after,.preguntas details[open]::after{width:100%}
+.preguntas summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;padding:24px 0;font:700 clamp(18px,2.2vw,24px)/1.25 var(--sans)}
+.preguntas summary::-webkit-details-marker{display:none}
+.preguntas summary span{font:600 13px var(--mono);color:var(--tenue)}
+.preguntas summary i{font-style:normal;color:var(--amarillo);font:400 26px var(--mono);transition:transform .3s}
+.preguntas details[open] summary i{transform:rotate(45deg)}
+.preguntas details p{padding:0 0 24px 62px;color:var(--cuerpo);max-width:70ch}
+
+/* ---------- pedir ---------- */
+#pedir{min-height:70svh;display:flex;flex-direction:column;justify-content:center}
+#pedir h2{font-size:clamp(34px,5.4vw,68px);max-width:16ch}
+.respuesta{font:400 14px var(--mono);color:var(--tenue);margin-top:22px}
+footer{position:relative;z-index:10;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;
+  padding:28px clamp(16px,6vw,96px) 110px;border-top:1px solid var(--linea);font:400 13px var(--mono);color:var(--tenue)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--amarillo)}
+
+.pedir-fijo{display:none}
+.demo{position:relative;z-index:10;text-align:center;font:400 12px var(--mono);color:var(--tenue);padding:0 16px 20px}
+
+@media (max-width:860px){
+  #inicio{grid-template-columns:1fr;padding-top:96px}
+  .escena{width:min(86%,360px);margin-top:12px}
+  .escena .disco{right:-8%}
+}
+@media (max-width:760px){
+  nav{display:none}
+  .preguntas summary{grid-template-columns:34px 1fr auto}
+  .preguntas details p{padding-left:48px}
+  .pedir-fijo{display:flex;position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50}
+  #tocadiscos{right:auto;left:calc(14px + env(safe-area-inset-left,0px));width:58px;height:58px}
+  #tocadiscos .cd{inset:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  html:not(.mover) *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html:not(.mover) [data-barrido] .contenido{clip-path:none}
+  html:not(.mover) .nombre .l{color:var(--texto)} html:not(.mover) .nombre .l.o{color:var(--amarillo)}
+  html:not(.mover) .aparece{opacity:1;transform:none}
+  html:not(.mover) #carga{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="lasers" class="frente" aria-hidden="true"></canvas>
+<div id="humo" aria-hidden="true"></div>
+
+<div id="carga" aria-hidden="true">
+  <div class="cd"></div>
+  <p>lado A · play</p>
+</div>
+
+<header>
+  <a class="logo" href="#inicio"><img src="img/icono.svg" alt="" width="30" height="33"><span>Disquit<b>o</b></span></a>
+  <nav aria-label="Principal">
+    <a href="#asi">Cómo funciona</a>
+    <a href="#discos">Precios</a>
+    <a href="#galeria">Fotos</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="#pedir">Pedir</a>
+  </nav>
+</header>
+<div id="aviso" hidden>
+  <span>Tu celular tiene activado <b>Reducir movimiento</b>, por eso la página llega quieta.</span>
+  <button id="mover" type="button">Ver el show</button>
+</div>
+
+<main>
+  <section id="inicio">
+    <div>
+      <p class="hud aparece d4">[lado A] <b>disquito</b> / guadalajara</p>
+      <h1 class="nombre" aria-label="Disquito"><span class="l" style="--i:0" aria-hidden="true">D</span><span class="l" style="--i:1" aria-hidden="true">i</span><span class="l" style="--i:2" aria-hidden="true">s</span><span class="l" style="--i:3" aria-hidden="true">q</span><span class="l" style="--i:4" aria-hidden="true">u</span><span class="l" style="--i:5" aria-hidden="true">i</span><span class="l" style="--i:6" aria-hidden="true">t</span><span class="l o" style="--i:7" aria-hidden="true">o</span>
+        <span class="sub aparece d1" aria-hidden="true">Llaveros musicales</span>
+      </h1>
+      <p class="bajada aparece d2"><strong>Tu disco favorito, hecho llavero.</strong> Se abre como un CD de verdad, trae su disco y su tracklist, y al acercar el celular suena tu canción.</p>
+      <div class="acciones aparece d3">
+        <a class="boton lleno" href="#discos">Escoge el tuyo →</a>
+        <a class="boton borde" href="tu-foto/">Con tu foto · $170</a>
+      </div>
+    </div>
+    <div class="escena aparece d2">
+      <div class="disco" aria-hidden="true"></div>
+      <figure><img src="img/mano-disco.webp" alt="Mano sosteniendo un Disquito abierto, con el disco afuera de su estuche transparente" width="900" height="1200"></figure>
+      <div class="precio">desde<b>$150</b></div>
+    </div>
+  </section>
+
+  <section id="asi" data-barrido>
+    <div class="contenido">
+      <p class="hud">[track 01] <b>cómo funciona</b> / tres pasos</p>
+      <h2>Del disco a tus <em>llaves</em></h2>
+      <div class="pasos">
+        <article class="paso"><img src="img/escoges.webp" alt="Mesa con muchos Disquitos de distintos álbumes y dos con fotos personales de portada" loading="lazy" width="1200" height="900"><span class="num">01</span><h3>Escoges el disco</h3><p>El álbum que más te gusta o tu propia foto como portada, con la canción que quieras.</p></article>
+        <article class="paso"><img src="img/disco-fuera.webp" alt="Disquitos con el disco afuera del estuche, junto a su portada" loading="lazy" width="900" height="1200"><span class="num">02</span><h3>Lo armamos a mano</h3><p>Portada, contraportada con tracklist y el disco, cortados y armados pieza por pieza en Guadalajara.</p></article>
+        <article class="paso"><img src="img/acercas.webp" alt="Disquito junto a un celular que muestra la notificación de la canción sonando" loading="lazy" width="1200" height="900"><span class="num">03</span><h3>Lo acercas y suena</h3><p>Trae un chip NFC: lo acercas al celular y se abre tu canción. Sin apps raras ni códigos.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="detalles" data-barrido>
+    <div class="contenido">
+      <p class="hud">[track 02] <b>de cerca</b> / piezas reales</p>
+      <h2>Chiquito, pero <em>completo</em></h2>
+      <div class="detalles">
+        <figure><img src="img/det-disco.webp" alt="Disquito abierto con su disco estampado dentro del estuche" loading="lazy" width="900" height="900"><figcaption>El disco va adentro<small>Estampado con el arte del álbum, como el original.</small></figcaption></figure>
+        <figure><img src="img/det-lomo.webp" alt="Estuche abierto con el lomo impreso con el nombre del artista y del disco" loading="lazy" width="900" height="900"><figcaption>Hasta el lomo<small>Artista y nombre del disco en la orilla del estuche.</small></figcaption></figure>
+        <figure><img src="img/det-argolla.webp" alt="Disco del llavero colgando de su argolla y mosquetón sobre la mano" loading="lazy" width="900" height="900"><figcaption>Listo para tus llaves<small>Con argolla y mosquetón para colgarlo donde quieras.</small></figcaption></figure>
+        <figure class="ancho"><img src="img/coleccion.webp" alt="Tres Disquitos cerrados en fila sobre una mesa negra" loading="lazy" width="1200" height="488"><figcaption>Arma tu colección<small>Uno por cada disco que te marcó.</small></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="discos" data-barrido>
+    <div class="contenido">
+      <p class="hud">[track 03] <b>precios</b> / en pesos</p>
+      <h2>Escoge tu <em>formato</em></h2>
+      <div class="discos">
+        <article class="tarjeta top"><span class="chip">el favorito</span><h3>Disquito</h3><p>Un mini CD llavero con tu disco, su tracklist y tu canción en el chip.</p><p class="cuanto">$150<small>o 2 por $260</small></p></article>
+        <article class="tarjeta"><h3>Disquito Pareja</h3><p>Dos llaveros con la misma canción: uno para cada quien.</p><p class="cuanto">$260<small>los dos</small></p></article>
+        <article class="tarjeta"><span class="chip">más personal</span><h3>Con tu foto</h3><p>Tu foto como portada y sus fechas o nombres en el tracklist. También con la foto de tu mascota.</p><a class="mas" href="tu-foto/">Mira cómo quedaría →</a><p class="cuanto">$170<small>c/u</small></p></article>
+        <article class="tarjeta"><h3>Recuerdo de evento</h3><p>Bodas, XV años y graduaciones, con el nombre y la fecha de tu fiesta.</p><a class="mas" href="eventos/">Pide tu cotización →</a><p class="cuanto">Cotiza<small>desde 30 piezas</small></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" data-barrido>
+    <div class="contenido">
+      <div class="galeria-top">
+        <div><p class="hud">[track 04] <b>fotos</b> / piezas reales</p><h2>Así se ven en la <em>mano</em></h2></div>
+        <div class="flechas"><button type="button" id="ant" aria-label="Foto anterior">←</button><button type="button" id="sig" aria-label="Foto siguiente">→</button></div>
+      </div>
+      <div class="galeria" id="fotos" tabindex="0" aria-label="Fotos de Disquitos">
+        <figure><img src="img/mano.webp" alt="Mano con un Disquito colgado de su argolla" loading="lazy" width="900" height="1200" style="object-position:50% 20%"><figcaption>con argolla y cadena</figcaption></figure>
+        <figure><img src="img/abiertos.webp" alt="Tres Disquitos abiertos" loading="lazy" width="900" height="1200"><figcaption>portada y disco</figcaption></figure>
+        <figure><img src="img/contra.webp" alt="Contraportada de un Disquito con su tracklist" loading="lazy" width="900" height="1200"><figcaption>hasta el tracklist</figcaption></figure>
+        <figure><img src="img/regalo.webp" alt="Dos Disquitos en una caja de regalo con papel china" loading="lazy" width="558" height="755"><figcaption>para regalar</figcaption></figure>
+        <figure><img src="img/llaves.webp" alt="Disquito colgado de unas llaves junto a un café" loading="lazy" width="557" height="755"><figcaption>en tus llaves</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas" data-barrido>
+    <div class="contenido">
+      <p class="hud">[track 05] <b>preguntas</b> / lo que siempre nos preguntan</p>
+      <h2>Antes de <em>pedirlo</em></h2>
+      <div class="preguntas">
+        <details><summary><span>01</span>¿Cómo suena?<i>+</i></summary><p>Cada Disquito trae un chip NFC con la liga de tu canción. Acercas el celular al estuche y se abre en tu app de música. En iPhone recientes basta con acercarlo; en Android hay que tener el NFC encendido.</p></details>
+        <details><summary><span>02</span>¿Puedo poner mi propia foto?<i>+</i></summary><p>Sí. Nos mandas la foto y la canción, y en el tracklist van las fechas o los nombres que quieras. Cuesta $170 porque se diseña solo para ti. <a href="tu-foto/" style="color:var(--amarillo)">Aquí ves cómo quedaría con tu foto</a>.</p></details>
+        <details><summary><span>03</span>¿Cómo lo recibo?<i>+</i></summary><p>En Guadalajara lo entregamos sin costo en puntos fijos. Si lo quieres en tu casa, va por Uber Flash o DiDi y el envío lo paga quien recibe.</p></details>
+        <details><summary><span>04</span>¿Hacen para eventos?<i>+</i></summary><p>Sí, desde 30 piezas: boda, XV años o graduación, con el diseño de tu fiesta. <a href="eventos/" style="color:var(--amarillo)">Llena tus datos aquí</a> y te mandamos la cotización.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="pedir" data-barrido>
+    <div class="contenido">
+      <p class="hud">[lado B] <b>pedidos</b> / por mensaje</p>
+      <h2>¿Qué disco <em>llevarías</em> en tus llaves?</h2>
+      <div class="acciones">
+        <a class="boton lleno" href="https://www.instagram.com/disquito.gdl/" target="_blank" rel="noopener">Pídelo por Instagram →</a>
+        <a class="boton borde" href="#discos">Ver precios</a>
+      </div>
+      <p class="respuesta">@disquito.gdl · Guadalajara</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Disquito · Guadalajara</span>
+  <span>Página hecha por Néstor Aguilar · <a href="https://nespadron.github.io/">nespadron.github.io</a></span>
+</footer>
+
+<a class="boton lleno pedir-fijo" href="https://www.instagram.com/disquito.gdl/" target="_blank" rel="noopener" aria-label="Pedir por Instagram">Pedir</a>
+
+<button id="tocadiscos" type="button" aria-label="Volver arriba"><span class="aro"></span><span class="cd"></span><span class="txt">volver arriba</span></button>
+
+<script>
+(() => {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cel = matchMedia('(max-width: 760px)').matches;
+  const raiz = document.documentElement;
+  const guarda = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const lee = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+  /* ================= GALERÍA ================= */
+  const fotos = document.getElementById('fotos');
+  const paso = (d) => fotos.scrollBy({ left: d * (fotos.querySelector('figure').offsetWidth + 14), behavior: 'smooth' });
+  document.getElementById('ant').addEventListener('click', () => paso(-1));
+  document.getElementById('sig').addEventListener('click', () => paso(1));
+  fotos.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') paso(-1); if (e.key === 'ArrowRight') paso(1); });
+
+  /* ================= LÁSERES ================= */
+  const AMA = '242,185,53', CORAL = '255,107,90', ROSA = '246,205,250';
+  const cv = document.getElementById('lasers');
+  const cx = cv.getContext('2d');
+  let W = 0, H = 0;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const tam = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  tam(); addEventListener('resize', tam);
+
+  const haces = [];
+  const n = cel ? 6 : 12;
+  for (let i = 0; i < n; i++) {
+    const arriba = i % 2 === 0;
+    haces.push({
+      ox: (i + 0.5) / n, oy: arriba ? -0.02 : 1.02,
+      base: arriba ? Math.PI / 2 : -Math.PI / 2,
+      amp: 0.35 + Math.random() * 0.45, vel: 0.12 + Math.random() * 0.25, fase: Math.random() * 6.28,
+      col: [AMA, CORAL, AMA, ROSA][i % 4], ancho: 1 + Math.random() * 1.4,
+    });
+  }
+  let modo = 'abanico', scrollV = 0, ultimoY = scrollY;
+  const t0 = performance.now();
+
+  function rayo(x, y, ang, col, ancho, alfa) {
+    const L = Math.hypot(W, H) * 1.2;
+    const x2 = x + Math.cos(ang) * L, y2 = y + Math.sin(ang) * L;
+    const g = cx.createLinearGradient(x, y, x2, y2);
+    g.addColorStop(0, `rgba(${col},${alfa})`);
+    g.addColorStop(0.55, `rgba(${col},${alfa * 0.25})`);
+    g.addColorStop(1, `rgba(${col},0)`);
+    cx.strokeStyle = g;
+    cx.lineWidth = ancho * 7; cx.globalAlpha = 0.12; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x2, y2); cx.stroke();
+    cx.lineWidth = ancho; cx.globalAlpha = 1; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x2, y2); cx.stroke();
+  }
+
+  function pintaLaser(now) {
+    const t = (now - t0) / 1000;
+    cx.clearRect(0, 0, W, H);
+    cx.globalCompositeOperation = 'lighter';
+    if (modo === 'abanico') {
+      /* el disco agarra vuelo y, ya rápido, dispara las luces desde su centro, girando con él */
+      const k = Math.max(0, Math.min((t - 0.6) / 0.9, 1));
+      if (k > 0) {
+        const rayos = cel ? 10 : 16;
+        for (let i = 0; i < rayos; i++) {
+          const a = (i / rayos) * Math.PI * 2 + t * 2.4;
+          rayo(W / 2, H / 2, a, [AMA, CORAL, ROSA, '189,238,255'][i % 4], 1.3, 0.85 * k);
+        }
+      }
+    } else {
+      const empuje = Math.max(-1, Math.min(1, scrollV / 40));
+      for (const h of haces) {
+        const a = h.base + Math.sin(t * h.vel + h.fase) * h.amp + empuje * 0.25 * (h.oy < 0 ? 1 : -1);
+        rayo(h.ox * W, h.oy * H, a, h.col, h.ancho, 0.55);
+      }
+    }
+    cx.globalCompositeOperation = 'source-over';
+    scrollV *= 0.9;
+  }
+  addEventListener('scroll', () => { scrollV += scrollY - ultimoY; ultimoY = scrollY; }, { passive: true });
+
+  /* ================= EL DISCO DEL SCROLL ================= */
+  const toca = document.getElementById('tocadiscos');
+  const giro = () => {
+    const p = Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
+    toca.style.setProperty('--p', p.toFixed(4));
+    toca.querySelector('.cd').style.setProperty('--g', (p * 1440).toFixed(1) + 'deg');
+  };
+  addEventListener('scroll', giro, { passive: true }); giro();
+  toca.addEventListener('click', () => scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' }));
+
+  /* ================= ARRANQUE ================= */
+  const inicio = document.getElementById('inicio');
+  const carga = document.getElementById('carga');
+
+  function despuesDeCarga() {
+    carga.classList.add('vuela');
+    setTimeout(() => { carga.classList.add('fuera'); modo = 'haces'; cv.classList.remove('frente'); inicio.classList.add('listo'); toca.classList.add('on'); }, 450);
+  }
+
+  function arranca() {
+    const io = new IntersectionObserver((ents) => {
+      for (const e of ents) if (e.isIntersecting) e.target.classList.add('visto');
+    }, { threshold: 0.22 });
+    document.querySelectorAll('[data-barrido]').forEach((s) => io.observe(s));
+    function cuadro(now) { pintaLaser(now); requestAnimationFrame(cuadro); }
+    requestAnimationFrame(cuadro);
+  }
+
+  if (quieto && lee('disq-mover') !== '1') {
+    document.getElementById('carga').classList.add('fuera');
+    cv.classList.remove('frente');
+    inicio.classList.add('listo'); toca.classList.add('on');
+    document.querySelectorAll('[data-barrido]').forEach((s) => s.classList.add('visto'));
+    modo = 'haces'; pintaLaser(performance.now());
+    const aviso = document.getElementById('aviso'); aviso.hidden = false;
+    document.getElementById('mover').addEventListener('click', () => {
+      guarda('disq-mover', '1'); aviso.hidden = true;
+      raiz.classList.add('mover');
+      document.querySelectorAll('[data-barrido]').forEach((s) => { if (s.getBoundingClientRect().top > innerHeight * 0.3) s.classList.remove('visto'); });
+      inicio.classList.remove('listo'); void inicio.offsetWidth;
+      arranca();
+      despuesDeCarga();
+    });
+    return;
+  }
+  if (quieto) raiz.classList.add('mover');
+  arranca();
+  setTimeout(despuesDeCarga, 1700);
+})();
+</script>
+</body>
+</html>
