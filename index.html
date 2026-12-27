@@ -309,7 +309,7 @@ footer a:hover{color:var(--amarillo)}
             <p class="ex">Del disco sale el mundo que escojas, con tu mensaje y tu canción. Va incluido en el precio.</p>
             <div class="chicos"><button type="button" id="son" aria-pressed="false">Escucharlo</button><button type="button" id="mov" hidden>Verlo girar</button></div></div>
           <div class="pie-d"><p><b id="pre">$150</b><span id="pre-d">tu disco favorito</span></p><button type="submit" class="boton lleno" id="sigue">Siguiente</button></div>
-          <p class="trato">Apartas con $50 y el resto lo pagas al recibirlo. <button type="button" id="porig">Prefiero por Instagram</button></p><p class="copiado" id="cop" role="status"></p>
+          <p class="trato">Apartas con $50 y el resto lo pagas al recibirlo en cualquier estación del Tren Ligero. <button type="button" id="porig">Prefiero por Instagram</button></p><p class="copiado" id="cop" role="status"></p>
         </form>
       </div>
     </div>
@@ -377,7 +377,7 @@ footer a:hover{color:var(--amarillo)}
       <div class="preguntas">
         <details><summary><span>01</span>¿Cómo suena?<i>+</i></summary><p>Cada Disquito trae un chip NFC con la liga de tu canción. Acercas el celular al estuche, se abre su mundo con tu mensaje y de ahí tu canción en Spotify. En iPhone recientes basta con acercarlo; en Android hay que tener el NFC encendido.</p></details>
         <details><summary><span>02</span>¿Puedo poner mi propia foto?<i>+</i></summary><p>Sí. Nos mandas la foto y la canción, y en el tracklist van las fechas o los nombres que quieras. Cuesta $170 porque se diseña solo para ti. <a href="tu-foto/" style="color:var(--amarillo)">Aquí ves cómo quedaría con tu foto</a>.</p></details>
-        <details><summary><span>03</span>¿Cómo lo recibo?<i>+</i></summary><p>Lo apartas con $50 y el resto lo pagas al recibirlo. En Guadalajara lo entregamos sin costo en puntos fijos. Si lo quieres en tu casa, va por Uber Flash o DiDi y el envío lo paga quien recibe.</p></details>
+        <details><summary><span>03</span>¿Cómo lo recibo?<i>+</i></summary><p>Lo apartas con $50 y el resto lo pagas al recibirlo. Te lo entregamos sin costo en cualquier estación del Tren Ligero de Guadalajara. Si lo quieres en tu casa, va por Uber Flash o DiDi y el envío lo paga quien recibe.</p></details>
         <details><summary><span>04</span>¿Hacen para eventos?<i>+</i></summary><p>Sí, desde 30 piezas: boda, XV años o graduación, con el diseño de tu fiesta. <a href="eventos/" style="color:var(--amarillo)">Llena tus datos aquí</a> y te mandamos la cotización.</p></details>
       </div>
     </div>
@@ -501,7 +501,7 @@ footer a:hover{color:var(--amarillo)}
     /* el pedido completo, escrito como lo diría el cliente y ya pidiendo apartar */
     const pedido = () => {
       const v = (i) => $(i).value.trim(), m = document.querySelector('[data-m][aria-pressed=true]').textContent;
-      return ['Hola, quiero este Disquito:', '', 'Portada: ' + (foto ? 'mi foto, te la mando en seguida' + (v('album') ? '. Que diga: ' + v('album') : '') : (v('album') || 'te la digo por aquí') + (disco ? ' ' + disco.link : '')), 'Mensaje: ' + (v('msg') || 'sin mensaje'), 'Canción: ' + (v('cancion') || 'te la digo por aquí'), 'Mundo: ' + m, 'Precio: $' + precio(), '', 'Lo quiero apartar con $50 y pagar el resto al recibirlo. ¿A dónde te deposito y cuándo me lo entregas?'].join('\n');
+      return ['Hola, quiero este Disquito:', '', 'Portada: ' + (foto ? 'mi foto, te la mando en seguida' + (v('album') ? '. Que diga: ' + v('album') : '') : (v('album') || 'te la digo por aquí') + (disco ? ' ' + disco.link : '')), 'Mensaje: ' + (v('msg') || 'sin mensaje'), 'Canción: ' + (v('cancion') || 'te la digo por aquí'), 'Mundo: ' + m, 'Precio: $' + precio(), '', 'Lo quiero apartar con $50 y pagar el resto al recibirlo en una estación del Tren Ligero. ¿A dónde te deposito y qué día me lo entregas?'].join('\n');
     };
     const abre = (u) => { const w = window.open(u, '_blank'); if (w) w.opener = null; else location.href = u; };
     $('disena').addEventListener('submit', (e) => {

@@ -85,7 +85,7 @@
       <ol class="pasos">
         <li>Lo armamos con tu foto en la portada y en el disco, y tus nombres o fechas en el tracklist.</li>
         <li>El chip lleva la canción que escojas: lo acercas al celular y suena.</li>
-        <li>En Guadalajara se entrega sin costo en puntos fijos; a domicilio va por Uber Flash o DiDi y el envío lo paga quien recibe.</li>
+        <li>Se entrega sin costo en cualquier estación del Tren Ligero de Guadalajara; a domicilio va por Uber Flash o DiDi y el envío lo paga quien recibe.</li>
       </ol>
     </div>
   </div>
@@ -119,7 +119,7 @@
       + 'Portada: ' + ($('titulo').value.trim() || 'sin texto') + '\n'
       + ($('fecha').value.trim() ? 'Fecha: ' + $('fecha').value.trim() + '\n' : '')
       + 'Canción: ' + ($('cancion').value.trim() || 'te la digo por aquí') + '\n'
-      + '\nTe mando la foto en seguida. Lo quiero apartar con $50 y pagar el resto al recibirlo. ¿A dónde te deposito y cuándo me lo entregas?';
+      + '\nTe mando la foto en seguida. Lo quiero apartar con $50 y pagar el resto al recibirlo en una estación del Tren Ligero. ¿A dónde te deposito y qué día me lo entregas?';
     const u = 'https://wa.me/523312924866?text=' + encodeURIComponent(txt), l = document.createElement('a');
     l.href = u; l.target = '_blank'; l.rel = 'noopener'; l.style.color = 'inherit'; l.textContent = 'Ábrelo aquí';
     $('ok').replaceChildren('Tu pedido ya va escrito, solo dale enviar y manda tu foto. ¿No se abrió WhatsApp? ', l);
