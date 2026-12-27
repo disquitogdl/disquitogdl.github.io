@@ -132,6 +132,11 @@ h2 em{font-style:normal;color:var(--amarillo)}
 .pd{display:none;gap:16px}[data-paso="1"] [data-p="1"],[data-paso="2"] [data-p="2"],[data-paso="3"] [data-p="3"]{display:grid}
 #foto{position:absolute;width:1px;height:1px;opacity:0}.sube{display:grid;gap:4px;padding:14px 16px;border-radius:14px;border:1px dashed #ffffff59;cursor:pointer}.sube b{font-weight:600;color:var(--texto)}.sube span{font-size:14px;color:var(--cuerpo)}#foto:focus-visible+.quita,.sube:hover{border-color:var(--amarillo)}.sube:has(+#foto:focus-visible){outline:2px solid var(--amarillo);outline-offset:3px}
 .quita,.chicos button{justify-self:start;min-height:44px;border:0;border-radius:12px;background:#ffffff17;color:var(--texto);font:600 15px var(--sans);padding:0 16px;cursor:pointer}.chicos{display:flex;gap:8px}.capas .ex{margin:0;padding:0;font-size:15px;color:var(--cuerpo)}
+.lista{list-style:none;margin:-4px 0 0;padding:4px;display:grid;gap:2px;max-height:264px;overflow-y:auto;overscroll-behavior:contain;border-radius:14px;background:#0006}.lista[hidden]{display:none}
+.lista li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;min-height:52px;padding:4px 8px;border-radius:10px;cursor:pointer}.lista li.sin{grid-template-columns:minmax(0,1fr);min-height:44px;padding:4px 12px}
+.lista li[aria-selected=true],.lista li:hover{background:#ffffff1f}.lista img{width:44px;height:44px;border-radius:6px;display:block;background:#ffffff14}
+.lista b,.lista span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.lista b{font-weight:600;font-size:16px;color:var(--texto)}.lista span{font-size:14px;color:var(--cuerpo)}
+.aviso-d{margin:-4px 0 0;font-size:14px;line-height:1.4;color:var(--cuerpo)}.aviso-d:empty,.disenando #aviso{display:none}.lista:not([hidden])~.sube,.lista:not([hidden])~.quita{display:none}
 .pie-d{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #ffffff1f;padding-top:16px}.pie-d p{margin:0;display:grid}.pie-d b{font-size:24px;line-height:1.2}.pie-d span{font-size:14px;color:var(--cuerpo)}.pie-d .boton{margin:0}
 .pasitos button:focus-visible,.quita:focus-visible,.chicos button:focus-visible{outline:2px solid var(--amarillo);outline-offset:3px}
 .nombre{position:relative;margin:0 0 26px -.03em;font:400 clamp(64px,8.4vw,128px)/.9 var(--display);text-transform:uppercase;letter-spacing:.01em}
@@ -228,7 +233,7 @@ footer a:hover{color:var(--amarillo)}
 @media (max-width:860px){
   .capas{left:16px;right:16px;width:auto;top:auto;bottom:88px;transform:none;align-items:end}
   .dos{padding:16px;gap:12px;border-radius:20px}.bajada{font-size:17px}.acciones{margin-top:20px;gap:10px}.nombre{margin-bottom:14px}.boton{padding:0 18px}
-  .ex{font-size:14px}.sube{padding:10px 14px}.pie-d{padding-top:12px}.pd{gap:12px}.pie-d b{font-size:20px}
+  .lista{max-height:216px}.ex{font-size:14px}.sube{padding:10px 14px}.pie-d{padding-top:12px}.pd{gap:12px}.pie-d b{font-size:20px}
 }
 @media (max-width:760px){
   nav{display:none}
@@ -290,12 +295,14 @@ footer a:hover{color:var(--amarillo)}
         <form class="capa dos" id="disena" autocomplete="off">
           <ol class="pasitos"><li><button type="button" data-ir="1">1. Portada</button></li><li><button type="button" data-ir="2">2. Mensaje</button></li><li><button type="button" data-ir="3">3. Mundo</button></li></ol>
           <div class="pd" data-p="1"><h2>Escoge la portada</h2>
-            <label class="men">El disco o lo que diga la portada<input id="album" maxlength="60" placeholder="Un Verano Sin Ti, Bad Bunny"></label>
+            <label class="men">Busca tu disco<input id="album" maxlength="80" placeholder="Un Verano Sin Ti, Bad Bunny" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="l-album" enterkeyhint="search"></label>
+            <ul class="lista" id="l-album" role="listbox" aria-label="Discos encontrados" hidden></ul><p class="aviso-d" id="a-album" role="status"></p>
             <label class="sube" for="foto"><b id="ft">Poner mi foto</b><span id="fs">Sale en la portada y en el disco. No se sube a ningún lado.</span></label><input id="foto" type="file" accept="image/*">
             <button type="button" class="quita" id="sinfoto" hidden>Quitar la foto</button></div>
           <div class="pd" data-p="2"><h2>Lo que le quieres decir</h2>
             <label class="men">Tu mensaje, grabado en el disco<input id="msg" maxlength="40"></label>
-            <label class="men">La canción que va a sonar<input id="cancion" maxlength="80" placeholder="Nombre y artista"></label></div>
+            <label class="men">La canción que va a sonar<input id="cancion" maxlength="80" placeholder="Nombre y artista" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="l-cancion"></label>
+            <ul class="lista" id="l-cancion" role="listbox" aria-label="Canciones del disco" hidden></ul></div>
           <div class="pd" data-p="3"><h2>Esto ve al acercar su celular</h2>
             <div class="mundos" role="group" aria-label="Mundo"><button type="button" data-m="ciudad" aria-pressed="true">Ciudad</button><button type="button" data-m="jardin" aria-pressed="false">Jardín</button><button type="button" data-m="estadio" aria-pressed="false">Estadio</button></div>
             <p class="ex">Del disco sale el mundo que escojas, con tu mensaje y tu canción. Va incluido en el precio.</p>
@@ -404,37 +411,98 @@ footer a:hover{color:var(--amarillo)}
   /* ================= DISEÑA TU DISQUITO ================= */
   {
     const $ = (i) => document.getElementById(i), fijo = document.querySelector('.fijo');
-    let paso = 0, foto = null;
+    let paso = 0, foto = null, disco = null; /* foto: la del cliente. disco: el álbum que escogió, con su portada real */
     const precio = () => (foto ? 170 : 150);
     const pinta = () => {
-      fijo.dataset.paso = paso; fijo.classList.toggle('abierto', paso > 0);
+      fijo.dataset.paso = paso; fijo.classList.toggle('abierto', paso > 0); document.documentElement.classList.toggle('disenando', paso > 0);
       document.querySelectorAll('.pasitos button').forEach((b) => (+b.dataset.ir === paso ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
       $('sigue').textContent = paso === 3 ? 'Pedirlo así' : 'Siguiente';
       $('pre').textContent = '$' + precio(); $('pre-d').textContent = foto ? 'con tu foto' : 'tu disco favorito';
-      $('ft').textContent = foto ? 'Cambiar la foto' : 'Poner mi foto'; $('sinfoto').hidden = !foto;
+      $('ft').textContent = foto ? 'Cambiar la foto' : 'Poner mi foto'; $('sinfoto').hidden = !foto && !disco; $('sinfoto').textContent = foto ? 'Quitar la foto' : 'Quitar este disco';
       if (window.__paso) window.__paso(paso);
     };
     const ir = (n) => { paso = n; $('cop').textContent = ''; pinta(); };
     document.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => ir(+b.dataset.ir)));
-    $('album').addEventListener('input', () => { if (window.__disco) window.__disco($('album').value); });
+    /* lo que se ve en el llavero: la foto del cliente, la portada del disco o el diseño de la casa con lo que escribió */
+    const viste = () => { if (window.__foto) { window.__disco(disco && !foto ? '' : $('album').value); window.__foto(foto || (disco && disco.im) || null); } };
+    /* Deezer: catálogo público, sin llave. Se pide como script porque no abre su API a otras páginas */
+    const deezer = (ruta) => new Promise((si, no) => {
+      const n = '__dz' + Math.random().toString(36).slice(2), s = document.createElement('script');
+      const fin = () => { clearTimeout(t); s.remove(); window[n] = () => {}; }, t = setTimeout(() => { fin(); no(); }, 7000);
+      window[n] = (d) => { fin(); d && d.data ? si(d.data) : no(); };
+      s.onerror = () => { fin(); no(); }; s.src = 'https://api.deezer.com/' + ruta + (ruta.includes('?') ? '&' : '?') + 'output=jsonp&callback=' + n; document.head.append(s);
+    });
+    /* lista que se escoge con el dedo, el mouse o las flechas */
+    const lista = (campo, ul, escoge) => {
+      let L = [], k = -1;
+      const marca = (i) => { k = i; [...ul.children].forEach((li, j) => { li.setAttribute('aria-selected', j === k); if (j === k) li.scrollIntoView({ block: 'nearest' }); }); k < 0 ? campo.removeAttribute('aria-activedescendant') : campo.setAttribute('aria-activedescendant', ul.id + k); };
+      const cierra = () => { ul.hidden = true; campo.setAttribute('aria-expanded', 'false'); marca(-1); };
+      const abre = (x) => {
+        L = x; ul.textContent = '';
+        x.forEach((d, i) => {
+          const li = document.createElement('li'); li.id = ul.id + i; li.setAttribute('role', 'option'); if (!d.mini) li.className = 'sin';
+          if (d.mini) { const im = new Image(44, 44); im.alt = ''; im.src = d.mini; li.append(im); }
+          const c = document.createElement('div'), b = document.createElement('b'); b.textContent = d.t; c.append(b);
+          if (d.a) { const s = document.createElement('span'); s.textContent = d.a; c.append(s); }
+          li.append(c); li.addEventListener('mousedown', (e) => e.preventDefault()); li.addEventListener('click', () => { cierra(); escoge(d); }); ul.append(li);
+        });
+        ul.hidden = !x.length; campo.setAttribute('aria-expanded', String(!!x.length)); ul.scrollTop = 0; marca(-1);
+      };
+      campo.addEventListener('keydown', (e) => {
+        if (ul.hidden) return;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); marca((k + (e.key === 'ArrowDown' ? 1 : k < 0 ? 0 : -1) + L.length) % L.length); }
+        else if (e.key === 'Enter') { e.preventDefault(); const d = L[Math.max(0, k)]; cierra(); escoge(d); }
+        else if (e.key === 'Escape') cierra();
+      });
+      campo.addEventListener('blur', () => setTimeout(cierra, 150));
+      return { abre, cierra };
+    };
+    let vez = 0, espera = 0;
+    const dice = (t) => { $('a-album').textContent = t; };
+    const lAlbum = lista($('album'), $('l-album'), async (d) => {
+      const yo = ++vez; $('album').value = d.t + ', ' + d.a; dice('Poniendo la portada…');
+      const im = new Image(); im.crossOrigin = 'anonymous'; im.src = d.im;
+      let c = null;
+      try { await im.decode(); c = document.createElement('canvas'); c.width = c.height = 1000; c.getContext('2d').drawImage(im, 0, 0, 1000, 1000); } catch (e) { /* sin portada, queda el nombre */ }
+      if (yo !== vez) return;
+      disco = c ? { ...d, im: c } : null; foto = null; dice(c ? '' : 'No pude traer la portada, pero tu disco quedó anotado.'); $('cancion').value = ''; viste(); pinta();
+      if (disco) deezer('album/' + d.id + '/tracks?limit=60').then((x) => { if (disco && disco.id === d.id) disco.temas = x.map((q) => ({ t: q.title })); }).catch(() => {});
+    });
+    $('album').addEventListener('input', () => {
+      const q = $('album').value.trim(), yo = ++vez; clearTimeout(espera); dice(''); if (disco) { disco = null; pinta(); } viste();
+      if (q.length < 3) { lAlbum.cierra(); return; }
+      espera = setTimeout(async () => {
+        try {
+          const x = await deezer('search/album?limit=15&q=' + encodeURIComponent(q.replace(/,/g, ' '))); if (yo !== vez) return;
+          const ya = new Set(), r = [];
+          [...x].sort((a, b) => (a.record_type === 'album' ? 0 : 1) - (b.record_type === 'album' ? 0 : 1)).forEach((a) => { const z = (a.title + '|' + a.artist.name).toLowerCase(); if (!ya.has(z) && a.cover_xl) { ya.add(z); r.push({ id: a.id, t: a.title, a: a.artist.name, mini: a.cover_small, im: a.cover_xl, link: a.link }); } });
+          if (document.activeElement === $('album')) lAlbum.abre(r.slice(0, 8));
+          dice(r.length ? '' : 'No lo encontré. Déjalo escrito y lo buscamos nosotros.');
+        } catch (e) { if (yo === vez) { lAlbum.cierra(); dice('Ahorita no puedo buscar portadas. Deja el nombre escrito y la ponemos nosotros.'); } }
+      }, 350);
+    });
+    const plano = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const lCancion = lista($('cancion'), $('l-cancion'), (d) => { $('cancion').value = d.t; });
+    const temas = () => { const q = plano($('cancion').value.trim()), T = (disco && disco.temas) || []; lCancion.abre(T.filter((d) => !q || plano(d.t).includes(q))); };
+    $('cancion').addEventListener('focus', temas); $('cancion').addEventListener('input', temas);
     $('foto').addEventListener('change', async () => {
       const f = $('foto').files[0]; if (!f) return;
       try {
         const im = await createImageBitmap(f), k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas');
         c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-        foto = c; if (window.__foto) window.__foto(c); pinta();
+        vez++; foto = c; if (disco) { disco = null; $('album').value = ''; } dice(''); viste(); pinta();
       } catch (e) { $('cop').textContent = 'Esa imagen no se pudo abrir. Prueba con una JPG o PNG.'; }
       $('foto').value = '';
     });
-    $('sinfoto').addEventListener('click', () => { foto = null; if (window.__foto) window.__foto(null); pinta(); $('ft').parentElement.focus?.(); });
+    $('sinfoto').addEventListener('click', () => { vez++; if (!foto) $('album').value = ''; foto = null; disco = null; dice(''); viste(); pinta(); $('album').focus({ preventScroll: true }); });
     $('disena').addEventListener('submit', async (e) => {
       e.preventDefault(); if (paso < 3) { ir(paso + 1); return; }
       const v = (i) => $(i).value.trim(), m = document.querySelector('[data-m][aria-pressed=true]').textContent;
-      const txt = ['Hola, quiero este Disquito ($' + precio() + '):', 'Portada: ' + (foto ? 'mi foto, se las mando por aquí' + (v('album') ? '. Que diga: ' + v('album') : '') : v('album') || '(se las digo por aquí)'), 'Mensaje: ' + (v('msg') || '(sin mensaje)'), 'Canción: ' + (v('cancion') || '(se las digo por aquí)'), 'Mundo: ' + m].join('\n');
+      const txt = ['Hola, quiero este Disquito ($' + precio() + '):', 'Portada: ' + (foto ? 'mi foto, se las mando por aquí' + (v('album') ? '. Que diga: ' + v('album') : '') : (v('album') || '(se las digo por aquí)') + (disco ? ' ' + disco.link : '')), 'Mensaje: ' + (v('msg') || '(sin mensaje)'), 'Canción: ' + (v('cancion') || '(se las digo por aquí)'), 'Mundo: ' + m].join('\n');
       try { await navigator.clipboard.writeText(txt); $('cop').textContent = 'Tu pedido quedó copiado. Pégalo en el mensaje de Instagram.'; } catch (x) { $('cop').textContent = txt.replace(/\n/g, ' · '); }
       window.open('https://ig.me/m/disquito.gdl', '_blank', 'noopener');
     });
-    document.addEventListener('tor', pinta); pinta();
+    document.addEventListener('tor', () => { viste(); pinta(); }); pinta();
   }
   /* el 3D se carga después de lo demás; mientras, se ve la foto fija */
   const carga3d = () => { const s = document.createElement('script'); s.src = 'mundo/tornamesa.js'; document.body.append(s); };
