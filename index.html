@@ -421,7 +421,7 @@ footer a:hover{color:var(--amarillo)}
       $('ft').textContent = foto ? 'Cambiar la foto' : 'Poner mi foto'; $('sinfoto').hidden = !foto && !disco; $('sinfoto').textContent = foto ? 'Quitar la foto' : 'Quitar este disco';
       if (window.__paso) window.__paso(paso);
     };
-    const ir = (n) => { paso = n; $('cop').textContent = ''; pinta(); };
+    const ir = (n) => { paso = n; document.querySelectorAll('.lista').forEach((u) => { u.hidden = true; }); $('cop').textContent = ''; pinta(); };
     document.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => ir(+b.dataset.ir)));
     /* lo que se ve en el llavero: la foto del cliente, la portada del disco o el diseño de la casa con lo que escribió */
     const viste = () => { if (window.__foto) { window.__disco(disco && !foto ? '' : $('album').value); window.__foto(foto || (disco && disco.im) || null); } };
@@ -454,7 +454,7 @@ footer a:hover{color:var(--amarillo)}
         else if (e.key === 'Enter') { e.preventDefault(); const d = L[Math.max(0, k)]; cierra(); escoge(d); }
         else if (e.key === 'Escape') cierra();
       });
-      campo.addEventListener('blur', () => setTimeout(cierra, 150));
+      document.addEventListener('pointerdown', (e) => { if (!ul.hidden && !ul.contains(e.target) && e.target !== campo) setTimeout(cierra, 200); });
       return { abre, cierra };
     };
     let vez = 0, espera = 0;
@@ -476,11 +476,13 @@ footer a:hover{color:var(--amarillo)}
           const x = await deezer('search/album?limit=15&q=' + encodeURIComponent(q.replace(/,/g, ' '))); if (yo !== vez) return;
           const ya = new Set(), r = [];
           [...x].sort((a, b) => (a.record_type === 'album' ? 0 : 1) - (b.record_type === 'album' ? 0 : 1)).forEach((a) => { const z = (a.title + '|' + a.artist.name).toLowerCase(); if (!ya.has(z) && a.cover_xl) { ya.add(z); r.push({ id: a.id, t: a.title, a: a.artist.name, mini: a.cover_small, im: a.cover_xl, link: a.link }); } });
-          if (document.activeElement === $('album')) lAlbum.abre(r.slice(0, 8));
+          if (paso === 1) lAlbum.abre(r.slice(0, 8));
           dice(r.length ? '' : 'No lo encontré. Déjalo escrito y lo buscamos nosotros.');
         } catch (e) { if (yo === vez) { lAlbum.cierra(); dice('Ahorita no puedo buscar portadas. Deja el nombre escrito y la ponemos nosotros.'); } }
       }, 350);
     });
+    /* Enter mientras busca: espera la lista en vez de saltar al paso 2 */
+    $('album').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.defaultPrevented && !disco && $('album').value.trim().length > 2 && !$('a-album').textContent) { e.preventDefault(); $('album').blur(); } });
     const plano = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const lCancion = lista($('cancion'), $('l-cancion'), (d) => { $('cancion').value = d.t; });
     const temas = () => { const q = plano($('cancion').value.trim()), T = (disco && disco.temas) || []; lCancion.abre(T.filter((d) => !q || plano(d.t).includes(q))); };
