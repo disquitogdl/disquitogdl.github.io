@@ -55,9 +55,9 @@
       <div class="campo"><label for="nombres">Nombres o texto de la portada</label><input id="nombres" maxlength="60" placeholder="Mariana &amp; Diego · 20.03.27"></div>
       <div class="campo"><label for="cancion">Canción del evento</label><input id="cancion" maxlength="80" placeholder="La del primer baile, el vals, la de la generación…"></div>
       <div class="campo"><label for="colores">Colores o estilo (opcional)</label><input id="colores" maxlength="80" placeholder="Dorado y blanco, la foto de la invitación…"></div>
-      <div class="acciones"><button class="boton lleno" type="submit">Copiar y pedir cotización →</button></div>
+      <div class="acciones"><button class="boton lleno" type="submit">Cotizar por WhatsApp</button></div>
       <p class="ok" id="ok" role="status"></p>
-      <p class="nota">Copiamos tus datos para que solo los pegues en el mensaje de Instagram. El precio depende de las piezas y del diseño: te lo mandamos por ahí.</p>
+      <p class="nota">Tus datos llegan escritos. El precio depende de las piezas y del diseño: te lo mandamos por ahí.</p>
     </form>
 
     <div>
@@ -76,7 +76,7 @@
   const $ = (id) => document.getElementById(id);
   const piezas = $('piezas');
   piezas.addEventListener('change', () => { if (Number(piezas.value) < 30) piezas.value = 30; });
-  $('forma').addEventListener('submit', async (e) => {
+  $('forma').addEventListener('submit', (e) => {
     e.preventDefault();
     if (Number(piezas.value) < 30) piezas.value = 30;
     const tipo = document.querySelector('input[name=tipo]:checked').value;
@@ -85,10 +85,12 @@
       + 'Evento: ' + tipo + '\nFecha: ' + f + '\nPiezas: ' + piezas.value + '\n'
       + 'Portada: ' + ($('nombres').value.trim() || 'por definir') + '\n'
       + 'Canción: ' + ($('cancion').value.trim() || 'por definir') + '\n'
-      + ($('colores').value.trim() ? 'Estilo: ' + $('colores').value.trim() + '\n' : '');
-    try { await navigator.clipboard.writeText(txt); $('ok').textContent = '✓ Datos copiados. Pégalos en el mensaje de Instagram.'; }
-    catch (err) { $('ok').textContent = 'Copia esto: ' + txt.replace(/\n/g, ' · '); }
-    window.open('https://ig.me/m/disquito.gdl', '_blank', 'noopener');
+      + ($('colores').value.trim() ? 'Estilo: ' + $('colores').value.trim() + '\n' : '')
+      + '\n¿Cuánto me saldría y con cuánto aparto la fecha?';
+    const u = 'https://wa.me/523312924866?text=' + encodeURIComponent(txt), l = document.createElement('a');
+    l.href = u; l.target = '_blank'; l.rel = 'noopener'; l.style.color = 'inherit'; l.textContent = 'Ábrelo aquí';
+    $('ok').replaceChildren('Tus datos ya van escritos, solo dale enviar. ¿No se abrió WhatsApp? ', l);
+    const w = window.open(u, '_blank'); if (w) w.opener = null; else location.href = u;
   });
 })();
 </script>

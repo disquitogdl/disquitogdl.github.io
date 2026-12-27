@@ -137,6 +137,7 @@ h2 em{font-style:normal;color:var(--amarillo)}
 .lista li[aria-selected=true],.lista li:hover{background:#ffffff1f}.lista img{width:44px;height:44px;border-radius:6px;display:block;background:#ffffff14}
 .lista b,.lista span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.lista b{font-weight:600;font-size:16px;color:var(--texto)}.lista span{font-size:14px;color:var(--cuerpo)}
 .aviso-d{margin:-4px 0 0;font-size:14px;line-height:1.4;color:var(--cuerpo)}.aviso-d:empty,.disenando #aviso{display:none}.lista:not([hidden])~.sube,.lista:not([hidden])~.quita{display:none}
+.trato{display:none;margin:0;font-size:14px;line-height:1.45;color:var(--cuerpo)}[data-paso="3"] .trato{display:block}.trato button{border:0;background:none;padding:8px 0;margin:-8px 0;color:var(--texto);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.trato button:focus-visible{outline:2px solid var(--amarillo);outline-offset:3px}.copiado a{color:var(--amarillo)}.disenando .pedir-fijo.lejos{display:none}
 .pie-d{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #ffffff1f;padding-top:16px}.pie-d p{margin:0;display:grid}.pie-d b{font-size:24px;line-height:1.2}.pie-d span{font-size:14px;color:var(--cuerpo)}.pie-d .boton{margin:0}
 .pasitos button:focus-visible,.quita:focus-visible,.chicos button:focus-visible{outline:2px solid var(--amarillo);outline-offset:3px}
 .nombre{position:relative;margin:0 0 26px -.03em;font:400 clamp(64px,8.4vw,128px)/.9 var(--display);text-transform:uppercase;letter-spacing:.01em}
@@ -308,7 +309,7 @@ footer a:hover{color:var(--amarillo)}
             <p class="ex">Del disco sale el mundo que escojas, con tu mensaje y tu canción. Va incluido en el precio.</p>
             <div class="chicos"><button type="button" id="son" aria-pressed="false">Escucharlo</button><button type="button" id="mov" hidden>Verlo girar</button></div></div>
           <div class="pie-d"><p><b id="pre">$150</b><span id="pre-d">tu disco favorito</span></p><button type="submit" class="boton lleno" id="sigue">Siguiente</button></div>
-          <p class="copiado" id="cop" role="status"></p>
+          <p class="trato">Apartas con $50 y el resto lo pagas al recibirlo. <button type="button" id="porig">Prefiero por Instagram</button></p><p class="copiado" id="cop" role="status"></p>
         </form>
       </div>
     </div>
@@ -376,7 +377,7 @@ footer a:hover{color:var(--amarillo)}
       <div class="preguntas">
         <details><summary><span>01</span>¿Cómo suena?<i>+</i></summary><p>Cada Disquito trae un chip NFC con la liga de tu canción. Acercas el celular al estuche, se abre su mundo con tu mensaje y de ahí tu canción en Spotify. En iPhone recientes basta con acercarlo; en Android hay que tener el NFC encendido.</p></details>
         <details><summary><span>02</span>¿Puedo poner mi propia foto?<i>+</i></summary><p>Sí. Nos mandas la foto y la canción, y en el tracklist van las fechas o los nombres que quieras. Cuesta $170 porque se diseña solo para ti. <a href="tu-foto/" style="color:var(--amarillo)">Aquí ves cómo quedaría con tu foto</a>.</p></details>
-        <details><summary><span>03</span>¿Cómo lo recibo?<i>+</i></summary><p>En Guadalajara lo entregamos sin costo en puntos fijos. Si lo quieres en tu casa, va por Uber Flash o DiDi y el envío lo paga quien recibe.</p></details>
+        <details><summary><span>03</span>¿Cómo lo recibo?<i>+</i></summary><p>Lo apartas con $50 y el resto lo pagas al recibirlo. En Guadalajara lo entregamos sin costo en puntos fijos. Si lo quieres en tu casa, va por Uber Flash o DiDi y el envío lo paga quien recibe.</p></details>
         <details><summary><span>04</span>¿Hacen para eventos?<i>+</i></summary><p>Sí, desde 30 piezas: boda, XV años o graduación, con el diseño de tu fiesta. <a href="eventos/" style="color:var(--amarillo)">Llena tus datos aquí</a> y te mandamos la cotización.</p></details>
       </div>
     </div>
@@ -384,13 +385,13 @@ footer a:hover{color:var(--amarillo)}
 
   <section id="pedir" data-barrido>
     <div class="contenido">
-      <p class="hud">[lado B] <b>pedidos</b> / por mensaje</p>
+      <p class="hud">[lado B] <b>pedidos</b> / por WhatsApp</p>
       <h2>¿Qué disco <em>llevarías</em> en tus llaves?</h2>
       <div class="acciones">
-        <a class="boton lleno" href="https://www.instagram.com/disquito.gdl/" target="_blank" rel="noopener">Pídelo por Instagram →</a>
-        <a class="boton borde" href="#discos">Ver precios</a>
+        <a class="boton lleno" data-pide href="https://wa.me/523312924866?text=Hola%2C%20quiero%20un%20Disquito.%20%C2%BFMe%20ayudas%20a%20escogerlo%3F" target="_blank" rel="noopener">Diseñarlo y pedirlo</a>
+        <a class="boton borde" href="https://wa.me/523312924866?text=Hola%2C%20quiero%20un%20Disquito.%20%C2%BFMe%20ayudas%20a%20escogerlo%3F" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
       </div>
-      <p class="respuesta">@disquito.gdl · Guadalajara</p>
+      <p class="respuesta"><a href="https://www.instagram.com/disquito.gdl/" target="_blank" rel="noopener" style="color:inherit">@disquito.gdl</a> · Guadalajara</p>
     </div>
   </section>
 </main>
@@ -400,7 +401,7 @@ footer a:hover{color:var(--amarillo)}
   <span>Página hecha por Néstor Aguilar · <a href="https://nespadron.github.io/">nespadron.github.io</a></span>
 </footer>
 
-<a class="boton lleno pedir-fijo" href="https://www.instagram.com/disquito.gdl/" target="_blank" rel="noopener" aria-label="Pedir por Instagram">Pedir</a>
+<a class="boton lleno pedir-fijo" data-pide href="https://wa.me/523312924866?text=Hola%2C%20quiero%20un%20Disquito.%20%C2%BFMe%20ayudas%20a%20escogerlo%3F" target="_blank" rel="noopener">Pedir</a>
 
 <button id="tocadiscos" type="button" aria-label="Volver arriba"><span class="aro"></span><span class="cd"></span><span class="txt">volver arriba</span></button>
 
@@ -416,7 +417,7 @@ footer a:hover{color:var(--amarillo)}
     const pinta = () => {
       fijo.dataset.paso = paso; fijo.classList.toggle('abierto', paso > 0); document.documentElement.classList.toggle('disenando', paso > 0);
       document.querySelectorAll('.pasitos button').forEach((b) => (+b.dataset.ir === paso ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
-      $('sigue').textContent = paso === 3 ? 'Pedirlo así' : 'Siguiente';
+      $('sigue').textContent = paso === 3 ? 'Pedir por WhatsApp' : 'Siguiente';
       $('pre').textContent = '$' + precio(); $('pre-d').textContent = foto ? 'con tu foto' : 'tu disco favorito';
       $('ft').textContent = foto ? 'Cambiar la foto' : 'Poner mi foto'; $('sinfoto').hidden = !foto && !disco; $('sinfoto').textContent = foto ? 'Quitar la foto' : 'Quitar este disco';
       if (window.__paso) window.__paso(paso);
@@ -497,13 +498,31 @@ footer a:hover{color:var(--amarillo)}
       $('foto').value = '';
     });
     $('sinfoto').addEventListener('click', () => { vez++; if (!foto) $('album').value = ''; foto = null; disco = null; dice(''); viste(); pinta(); $('album').focus({ preventScroll: true }); });
-    $('disena').addEventListener('submit', async (e) => {
-      e.preventDefault(); if (paso < 3) { ir(paso + 1); return; }
+    /* el pedido completo, escrito como lo diría el cliente y ya pidiendo apartar */
+    const pedido = () => {
       const v = (i) => $(i).value.trim(), m = document.querySelector('[data-m][aria-pressed=true]').textContent;
-      const txt = ['Hola, quiero este Disquito ($' + precio() + '):', 'Portada: ' + (foto ? 'mi foto, se las mando por aquí' + (v('album') ? '. Que diga: ' + v('album') : '') : (v('album') || '(se las digo por aquí)') + (disco ? ' ' + disco.link : '')), 'Mensaje: ' + (v('msg') || '(sin mensaje)'), 'Canción: ' + (v('cancion') || '(se las digo por aquí)'), 'Mundo: ' + m].join('\n');
-      try { await navigator.clipboard.writeText(txt); $('cop').textContent = 'Tu pedido quedó copiado. Pégalo en el mensaje de Instagram.'; } catch (x) { $('cop').textContent = txt.replace(/\n/g, ' · '); }
-      window.open('https://ig.me/m/disquito.gdl', '_blank', 'noopener');
+      return ['Hola, quiero este Disquito:', '', 'Portada: ' + (foto ? 'mi foto, te la mando en seguida' + (v('album') ? '. Que diga: ' + v('album') : '') : (v('album') || 'te la digo por aquí') + (disco ? ' ' + disco.link : '')), 'Mensaje: ' + (v('msg') || 'sin mensaje'), 'Canción: ' + (v('cancion') || 'te la digo por aquí'), 'Mundo: ' + m, 'Precio: $' + precio(), '', 'Lo quiero apartar con $50 y pagar el resto al recibirlo. ¿A dónde te deposito y cuándo me lo entregas?'].join('\n');
+    };
+    const abre = (u) => { const w = window.open(u, '_blank'); if (w) w.opener = null; else location.href = u; };
+    $('disena').addEventListener('submit', (e) => {
+      e.preventDefault(); if (paso < 3) { ir(paso + 1); return; }
+      const u = 'https://wa.me/523312924866?text=' + encodeURIComponent(pedido()), l = document.createElement('a');
+      l.href = u; l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'Ábrelo aquí';
+      $('cop').replaceChildren('Tu pedido ya va escrito, solo dale enviar' + (foto ? ' y manda tu foto' : '') + '. ¿No se abrió WhatsApp? ', l); abre(u);
     });
+    /* Instagram no deja llegar con el mensaje escrito: se copia y se pega */
+    $('porig').addEventListener('click', () => {
+      const t = pedido(), ok = () => { $('cop').textContent = 'Tu pedido quedó copiado. En Instagram, pégalo en el mensaje y envíalo.'; };
+      const no = () => { $('cop').textContent = t; };
+      try { navigator.clipboard.writeText(t).then(ok, no); } catch (x) { no(); }
+      abre('https://ig.me/m/disquito.gdl');
+    });
+    /* los botones de pedir llevan a diseñarlo; si el 3D no cargó, se van directo a WhatsApp */
+    document.querySelectorAll('[data-pide]').forEach((b) => b.addEventListener('click', (e) => {
+      if (!document.documentElement.classList.contains('tor-lista')) return;
+      e.preventDefault(); if (!paso) ir(1); scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' });
+    }));
+    new IntersectionObserver((x) => document.querySelector('.pedir-fijo').classList.toggle('lejos', x[0].isIntersecting && x[0].intersectionRatio > .3), { threshold: [0, .3, .6] }).observe($('disena'));
     document.addEventListener('tor', () => { viste(); pinta(); }); pinta();
   }
   /* el 3D se carga después de lo demás; mientras, se ve la foto fija */

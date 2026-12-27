@@ -70,10 +70,10 @@
         <input id="cancion" maxlength="80" placeholder="Nombre de la canción y artista">
       </div>
       <div class="acciones">
-        <button class="boton lleno" type="submit">Copiar y pedir por Instagram →</button>
+        <button class="boton lleno" type="submit">Pedir por WhatsApp</button>
       </div>
       <p class="ok" id="ok" role="status"></p>
-      <p class="nota">Copiamos tu pedido para que solo lo pegues en el mensaje. Ahí mismo nos mandas la foto.</p>
+      <p class="nota">Tu pedido llega escrito y ahí mismo nos mandas la foto. Apartas con $50 y el resto lo pagas al recibirlo.</p>
     </form>
 
     <div class="vitrina">
@@ -112,17 +112,18 @@
     $('detalle').textContent = n === 1 ? 'un Disquito con tu foto' : n + ' Disquitos con tu foto ($' + PRECIO + ' c/u)';
   };
   ['titulo', 'fecha', 'cuantos'].forEach((id) => $(id).addEventListener('input', pinta));
-  $('forma').addEventListener('submit', async (e) => {
+  $('forma').addEventListener('submit', (e) => {
     e.preventDefault();
     const n = Number($('cuantos').value);
     const txt = 'Hola, quiero ' + (n === 1 ? 'un Disquito' : n + ' Disquitos') + ' con mi foto ($' + (n * PRECIO) + ').\n'
-      + 'Portada: ' + ($('titulo').value.trim() || '(sin texto)') + '\n'
+      + 'Portada: ' + ($('titulo').value.trim() || 'sin texto') + '\n'
       + ($('fecha').value.trim() ? 'Fecha: ' + $('fecha').value.trim() + '\n' : '')
-      + 'Canción: ' + ($('cancion').value.trim() || '(se las digo por aquí)') + '\n'
-      + 'Les mando la foto por aquí.';
-    try { await navigator.clipboard.writeText(txt); $('ok').textContent = '✓ Pedido copiado. Pégalo en el mensaje de Instagram.'; }
-    catch (err) { $('ok').textContent = 'Copia esto: ' + txt.replace(/\n/g, ' · '); }
-    window.open('https://ig.me/m/disquito.gdl', '_blank', 'noopener');
+      + 'Canción: ' + ($('cancion').value.trim() || 'te la digo por aquí') + '\n'
+      + '\nTe mando la foto en seguida. Lo quiero apartar con $50 y pagar el resto al recibirlo. ¿A dónde te deposito y cuándo me lo entregas?';
+    const u = 'https://wa.me/523312924866?text=' + encodeURIComponent(txt), l = document.createElement('a');
+    l.href = u; l.target = '_blank'; l.rel = 'noopener'; l.style.color = 'inherit'; l.textContent = 'Ábrelo aquí';
+    $('ok').replaceChildren('Tu pedido ya va escrito, solo dale enviar y manda tu foto. ¿No se abrió WhatsApp? ', l);
+    const w = window.open(u, '_blank'); if (w) w.opener = null; else location.href = u;
   });
 })();
 </script>
