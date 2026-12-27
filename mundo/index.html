@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Tu Disquito abre su mundo: tu mensaje grabado en los surcos y tu canción."><meta property="og:title" content="Disquito · tu canción en su mundo"><meta property="og:url" content="https://disquitogdl.github.io/mundo/"><meta property="og:image" content="https://disquitogdl.github.io/img/mundo.jpg"><link rel="icon" href="../img/icono.svg" type="image/svg+xml"><title>Disquito · tu canción en su mundo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--m:#ff2d14;--tx:#F4F1EA;--mut:#c3bfb6;--am:#F2B935}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden;background:#08070b;color:var(--tx);font:400 16px/1.45 "Space Grotesk",system-ui,sans-serif}
+#lienzo{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#lienzo:active{cursor:grabbing}
+.marca{position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;font:800 24px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;pointer-events:none}.marca svg{width:32px;height:38px}
+#panel{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:16px;padding:16px;border-radius:24px;background:#131419b8;-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid #ffffff26;box-shadow:0 16px 48px #0009}
+h1{margin:0;font-size:22px;line-height:1.2;font-weight:700;text-wrap:balance}p{margin:0;color:var(--mut)}
+.mu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;min-height:48px;border-radius:14px;background:#ffffff17;font-weight:600;padding:0 12px}
+.mu button[aria-pressed=true]{background:var(--tx);color:#131419}
+label{display:grid;gap:8px;font-size:15px;color:var(--mut)}input{width:100%;min-height:48px;border-radius:14px;border:1px solid #ffffff33;background:#0006;padding:0 14px;color:var(--tx)}
+.ac{display:grid;grid-template-columns:1fr auto;gap:8px}#pon{background:var(--am);color:#131419;font-weight:700}#mov{grid-column:1/-1}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.n{position:fixed;right:20px;top:calc(22px + env(safe-area-inset-top,0px));width:26px;color:#ffffff8c;pointer-events:none}
+@media(min-width:900px){#panel{left:40px;right:auto;bottom:auto;top:50%;transform:translateY(-50%);width:368px;padding:24px;gap:24px}h1{font-size:30px}.marca{left:40px;top:32px;font-size:28px}.n{right:40px;top:36px}}
+@media(max-width:899px){#panel p{display:none}#panel{gap:12px}h1{font-size:19px}}
+@media(max-height:620px) and (max-width:899px){h1{display:none}}
+@media(max-height:519px) and (max-width:899px) and (min-width:560px){#panel{right:auto;width:320px;bottom:12px}.marca{font-size:20px;top:10px}.marca svg{width:26px;height:30px}#panel{padding:12px;gap:10px}}
+.sg{display:none}.regalo .mu,.regalo #lb,.regalo .crea{display:none}.regalo h1{font-size:26px}.sg.on{display:grid;place-items:center;min-height:48px;border-radius:14px;background:#1ed760;color:#06210f;font-weight:700;text-decoration:none;padding:0 16px;text-align:center}
+.crea{display:none}.creando .crea{display:grid;gap:8px}.crea small{font-size:14px;color:var(--mut)}.crea small.mal{color:#ff9d8a}#copia{background:var(--am);color:#131419}.creando #pon{background:#ffffff17;color:inherit}.marca{pointer-events:auto;color:inherit;text-decoration:none}
+</style></head><body>
+<canvas id="lienzo" aria-label="Tornamesa en 3D. Arrastra para girarla."></canvas>
+<a class="marca" href="../"><svg viewBox="0 0 112 134" aria-hidden="true"><circle cx="26" cy="16" r="11" fill="none" stroke="#fff" stroke-width="6.500"/><line x1="31" y1="25" x2="35" y2="33" stroke="#fff" stroke-width="6.500" stroke-linecap="round"/><rect x="10" y="32" width="92" height="94" rx="11" fill="#131419" stroke="#fff" stroke-width="7"/><line x1="25" y1="38" x2="25" y2="120" stroke="#fff" stroke-width="3.500"/><circle cx="82" cy="82" r="33" fill="#15161b" stroke="#fff" stroke-width="4"/><circle cx="82" cy="82" r="13" fill="#e8b23a"/></svg>disquito</a>
+<svg class="n" viewBox="0 0 46 44" role="img" aria-label="Hecho por Nestor"><polygon fill="currentColor" points="5,0 11.5,0 34,22.5 34,0 46,0 46,41"/><polygon fill="currentColor" points="41,44 34.5,44 12,21.5 12,44 0,44 0,3"/></svg>
+<section id="panel"><h1 id="tit">Acercas tu Disquito y tu canción abre su mundo</h1><p id="baj">Escoge el mundo, escribe lo que quieras decirle y pon el disco. Tu mensaje queda grabado en los surcos.</p>
+<div class="mu" role="group" aria-label="Mundo"><button data-m="ciudad" aria-pressed="true">Ciudad</button><button data-m="jardin" aria-pressed="false">Jardín</button><button data-m="estadio" aria-pressed="false">Estadio</button></div>
+<label id="lb">Tu mensaje<input id="msg" maxlength="40" autocomplete="off"></label>
+<a class="sg" id="sg" target="_blank" rel="noopener">Escuchar nuestra canción</a>
+<div class="crea"><label>Liga de la canción en Spotify<input id="can" inputmode="url" autocomplete="off" placeholder="https://open.spotify.com/track/…"></label><button id="copia">Copiar la liga del chip</button><small id="cta" role="status"></small></div>
+<div class="ac"><button id="pon">Poner el disco</button><button id="son" aria-pressed="true">Con sonido</button><button id="mov" hidden>Verlo girar</button></div></section>
+<script>
+/* La liga del chip trae todo: m = mundo, t = mensaje, s = canción. No se guarda nada en ningún servidor. */
+(()=>{const $=i=>document.getElementById(i),q=new URLSearchParams(location.search),R=document.documentElement,ID=/^[A-Za-z0-9]{22}$/;
+if(q.has('m')){R.classList.add('regalo');const t=(q.get('t')||'').slice(0,40);$('tit').textContent=t||'Tu canción tiene su mundo';$('baj').textContent='Pon el disco para abrirlo.';document.title=(t||'Tu canción')+' · Disquito';const s=q.get('s')||'';if(ID.test(s)){$('sg').href='https://open.spotify.com/track/'+s;$('sg').classList.add('on')}}
+if(q.has('crear')){R.classList.add('creando');$('tit').textContent='Armar la liga de un pedido';$('baj').textContent='Escoge el mundo, escribe el mensaje y pega la canción. La liga se graba en el chip.';
+ const liga=()=>{const m=document.querySelector('[data-m][aria-pressed=true]').dataset.m[0],c=($('can').value.match(/track[/:]([A-Za-z0-9]{22})/)||[])[1]||'',t=$('msg').value.trim();return{u:'https://disquitogdl.github.io/mundo/?m='+m+(c?'&s='+c:'')+(t?'&t='+encodeURIComponent(t).replace(/%20/g,'+'):''),c}};
+ const ve=()=>{const{u,c}=liga(),n=u.length-8,mal=n>132||($('can').value&&!c);$('cta').className=mal?'mal':'';$('cta').textContent=$('can').value&&!c?'Esa liga no es de una canción de Spotify.':n>132?`Ocupa ${n} letras y un chip chico guarda 132. Acorta el mensaje.`:`Ocupa ${n} de 132 letras. Cabe en el chip.`};
+ $('can').oninput=ve;$('msg').addEventListener('input',ve);document.addEventListener('mundo',ve);document.addEventListener('tor',ve);
+ $('copia').onclick=async()=>{const{u}=liga();try{await navigator.clipboard.writeText(u);$('cta').textContent='Copiada. '+u}catch{$('cta').textContent=u}}}})();
+</script>
+<script src="tornamesa.js"></script></body></html>

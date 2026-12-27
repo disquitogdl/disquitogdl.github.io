@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-tor="pagina">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -109,8 +109,32 @@ h2 em{font-style:normal;color:var(--amarillo)}
 @keyframes barre{0%{top:0;opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
 
 /* ---------- hero ---------- */
-#inicio{overflow-x:clip;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:110px}
-.nombre{position:relative;margin:0 0 26px -.03em;font:400 clamp(74px,12.5vw,190px)/.86 var(--display);text-transform:uppercase;letter-spacing:.01em}
+[hidden]{display:none!important}
+#inicio{padding:0}
+.fijo{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#08070b}
+.fijo::after{content:"";position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(transparent,var(--tinta));pointer-events:none;z-index:1}
+.fijo canvas,.poster,.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#lienzo{opacity:0;transition:opacity .9s;cursor:grab}#lienzo:active{cursor:grabbing}.tor-lista #lienzo{opacity:1}
+.capas{position:absolute;z-index:2;left:clamp(16px,6vw,96px);top:50%;transform:translateY(-46%);width:min(440px,36vw);display:grid;align-items:center;pointer-events:none}
+.capa{grid-area:1/1;transition:opacity .45s .2s,transform .45s .2s,visibility .45s .2s}
+.fijo:not(.abierto) .dos,.abierto .uno{transition-duration:.2s;transition-delay:0s}
+.dos,.abierto .uno{opacity:0;visibility:hidden;transform:translateY(24px)}.abierto .uno{transform:translateY(-24px)}
+.abierto .dos{opacity:1;visibility:visible;transform:none}
+.capa>*{pointer-events:auto}
+.dos{display:grid;gap:20px;padding:24px;border-radius:24px;background:#131419c2;-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid #ffffff26;box-shadow:0 16px 48px #0009}
+.dos h2{font-size:clamp(22px,2.4vw,32px);margin:0}.dos .acciones{margin:0;gap:8px}
+.mundos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mundos button{min-height:48px;border:0;border-radius:14px;background:#ffffff17;color:inherit;font:600 16px var(--sans);cursor:pointer}.mundos button[aria-pressed=true]{background:var(--texto);color:var(--tinta)}
+.men{display:grid;gap:8px;font-size:15px;color:var(--cuerpo)}.men input{width:100%;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid #ffffff33;background:#0006;color:var(--texto);font:400 16px var(--sans)}
+.mundos button:focus-visible,.men input:focus-visible{outline:2px solid var(--amarillo);outline-offset:3px}
+.copiado{font-size:14px;color:var(--cuerpo);margin:0}.copiado:empty{display:none}
+.pasitos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pasitos button{width:100%;min-height:44px;border:0;border-top:3px solid #ffffff2e;background:none;color:var(--cuerpo);font:600 14px var(--sans);text-align:left;padding:8px 0 0;cursor:pointer}
+[data-paso="1"] .pasitos li:nth-child(-n+1) button,[data-paso="2"] .pasitos li:nth-child(-n+2) button,[data-paso="3"] .pasitos button{border-color:var(--amarillo)}.pasitos button[aria-current]{color:var(--texto)}
+.pd{display:none;gap:16px}[data-paso="1"] [data-p="1"],[data-paso="2"] [data-p="2"],[data-paso="3"] [data-p="3"]{display:grid}
+#foto{position:absolute;width:1px;height:1px;opacity:0}.sube{display:grid;gap:4px;padding:14px 16px;border-radius:14px;border:1px dashed #ffffff59;cursor:pointer}.sube b{font-weight:600;color:var(--texto)}.sube span{font-size:14px;color:var(--cuerpo)}#foto:focus-visible+.quita,.sube:hover{border-color:var(--amarillo)}.sube:has(+#foto:focus-visible){outline:2px solid var(--amarillo);outline-offset:3px}
+.quita,.chicos button{justify-self:start;min-height:44px;border:0;border-radius:12px;background:#ffffff17;color:var(--texto);font:600 15px var(--sans);padding:0 16px;cursor:pointer}.chicos{display:flex;gap:8px}.capas .ex{margin:0;padding:0;font-size:15px;color:var(--cuerpo)}
+.pie-d{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #ffffff1f;padding-top:16px}.pie-d p{margin:0;display:grid}.pie-d b{font-size:24px;line-height:1.2}.pie-d span{font-size:14px;color:var(--cuerpo)}.pie-d .boton{margin:0}
+.pasitos button:focus-visible,.quita:focus-visible,.chicos button:focus-visible{outline:2px solid var(--amarillo);outline-offset:3px}
+.nombre{position:relative;margin:0 0 26px -.03em;font:400 clamp(64px,8.4vw,128px)/.9 var(--display);text-transform:uppercase;letter-spacing:.01em}
 .nombre .l{display:inline-block;color:#2a2a33;text-shadow:none}
 .listo .nombre .l{animation:enciende .9s steps(1,end) forwards;animation-delay:calc(var(--i)*.11s)}
 @keyframes enciende{0%{color:#2a2a33}20%{color:var(--amarillo);text-shadow:0 0 18px rgba(var(--rgb-acento),.9)}30%{color:#2a2a33;text-shadow:none}45%{color:var(--amarillo);text-shadow:0 0 18px rgba(var(--rgb-acento),.9)}55%{color:#3a3a44;text-shadow:none}
@@ -127,19 +151,6 @@ h2 em{font-style:normal;color:var(--amarillo)}
 .boton.borde{border:1px solid var(--linea);background:transparent;color:var(--texto)}
 .boton.borde:hover{border-color:var(--amarillo);color:var(--amarillo)}
 .boton:focus-visible{outline:2px solid var(--amarillo);outline-offset:3px}
-
-/* la cajita con el disco asomándose (como el logo) */
-.escena{position:relative;justify-self:center;width:min(100%,430px);aspect-ratio:4/5}
-.escena .disco{position:absolute;top:6%;right:-14%;width:78%;aspect-ratio:1;border-radius:50%;animation:gira 7s linear infinite;
-  background:radial-gradient(circle,var(--tinta) 0 6%,#e6e6ea 6.5% 8.5%,rgba(255,255,255,.15) 9% 17%,transparent 17.5%),
-    conic-gradient(from 20deg,var(--rosa),var(--cielo),var(--menta),var(--amarillo),var(--coral),var(--rosa));
-  box-shadow:0 0 60px rgba(var(--rgb-rosa),.35)}
-.escena .disco::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,rgba(0,0,0,.05) 3px 4px)}
-.escena figure{position:absolute;left:0;bottom:0;width:82%;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 6px rgba(var(--rgb-base),.6)}
-.escena figure img{aspect-ratio:3/4;object-fit:cover;width:100%}
-.escena .precio{position:absolute;left:-6%;top:14%;background:var(--coral);color:var(--tinta);font:700 15px/1.15 var(--sans);padding:12px 14px;border-radius:12px;transform:rotate(-6deg);box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.escena .precio b{display:block;font:400 30px var(--display);letter-spacing:.02em}
 
 .aparece{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
 .listo .aparece{opacity:1;transform:none}
@@ -215,9 +226,9 @@ footer a:hover{color:var(--amarillo)}
 .demo{position:relative;z-index:10;text-align:center;font:400 12px var(--mono);color:var(--tenue);padding:0 16px 20px}
 
 @media (max-width:860px){
-  #inicio{grid-template-columns:1fr;padding-top:96px}
-  .escena{width:min(86%,360px);margin-top:12px}
-  .escena .disco{right:-8%}
+  .capas{left:16px;right:16px;width:auto;top:auto;bottom:88px;transform:none;align-items:end}
+  .dos{padding:16px;gap:12px;border-radius:20px}.bajada{font-size:17px}.acciones{margin-top:20px;gap:10px}.nombre{margin-bottom:14px}.boton{padding:0 18px}
+  .ex{font-size:14px}.sube{padding:10px 14px}.pie-d{padding-top:12px}.pd{gap:12px}.pie-d b{font-size:20px}
 }
 @media (max-width:760px){
   nav{display:none}
@@ -262,21 +273,37 @@ footer a:hover{color:var(--amarillo)}
 
 <main>
   <section id="inicio">
-    <div>
-      <p class="hud aparece d4">[lado A] <b>disquito</b> / guadalajara</p>
+    <div class="fijo" data-paso="0">
+      <picture class="poster" aria-hidden="true"><source media="(max-width:860px)" srcset="img/mundo-cel.jpg"><img src="img/mundo.jpg" alt=""></picture>
+      <canvas id="lienzo" aria-label="Tu Disquito en 3D, conforme lo diseñas. Arrastra para girarlo."></canvas>
+      <div class="capas" id="panel">
+        <div class="capa uno">
       <h1 class="nombre" aria-label="Disquito"><span class="l" style="--i:0" aria-hidden="true">D</span><span class="l" style="--i:1" aria-hidden="true">i</span><span class="l" style="--i:2" aria-hidden="true">s</span><span class="l" style="--i:3" aria-hidden="true">q</span><span class="l" style="--i:4" aria-hidden="true">u</span><span class="l" style="--i:5" aria-hidden="true">i</span><span class="l" style="--i:6" aria-hidden="true">t</span><span class="l o" style="--i:7" aria-hidden="true">o</span>
         <span class="sub aparece d1" aria-hidden="true">Llaveros musicales</span>
       </h1>
-      <p class="bajada aparece d2"><strong>Tu disco favorito, hecho llavero.</strong> Se abre como un CD de verdad, trae su disco y su tracklist, y al acercar el celular suena tu canción.</p>
+      <p class="bajada aparece d2"><strong>Tu disco favorito, hecho llavero.</strong> Lo acercas al celular y suena tu canción. Diséñalo aquí y míralo antes de pedirlo.</p>
       <div class="acciones aparece d3">
-        <a class="boton lleno" href="#discos">Escoge el tuyo →</a>
-        <a class="boton borde" href="tu-foto/">Con tu foto · $170</a>
+        <button type="button" class="boton lleno" data-ir="1">Diseña el tuyo</button>
+        <a class="boton borde" href="#discos">Precios, desde $150</a>
       </div>
-    </div>
-    <div class="escena aparece d2">
-      <div class="disco" aria-hidden="true"></div>
-      <figure><img src="img/mano-disco.webp" alt="Mano sosteniendo un Disquito abierto, con el disco afuera de su estuche transparente" width="900" height="1200"></figure>
-      <div class="precio">desde<b>$150</b></div>
+        </div>
+        <form class="capa dos" id="disena" autocomplete="off">
+          <ol class="pasitos"><li><button type="button" data-ir="1">1. Portada</button></li><li><button type="button" data-ir="2">2. Mensaje</button></li><li><button type="button" data-ir="3">3. Mundo</button></li></ol>
+          <div class="pd" data-p="1"><h2>Escoge la portada</h2>
+            <label class="men">El disco o lo que diga la portada<input id="album" maxlength="60" placeholder="Un Verano Sin Ti, Bad Bunny"></label>
+            <label class="sube" for="foto"><b id="ft">Poner mi foto</b><span id="fs">Sale en la portada y en el disco. No se sube a ningún lado.</span></label><input id="foto" type="file" accept="image/*">
+            <button type="button" class="quita" id="sinfoto" hidden>Quitar la foto</button></div>
+          <div class="pd" data-p="2"><h2>Lo que le quieres decir</h2>
+            <label class="men">Tu mensaje, grabado en el disco<input id="msg" maxlength="40"></label>
+            <label class="men">La canción que va a sonar<input id="cancion" maxlength="80" placeholder="Nombre y artista"></label></div>
+          <div class="pd" data-p="3"><h2>Esto ve al acercar su celular</h2>
+            <div class="mundos" role="group" aria-label="Mundo"><button type="button" data-m="ciudad" aria-pressed="true">Ciudad</button><button type="button" data-m="jardin" aria-pressed="false">Jardín</button><button type="button" data-m="estadio" aria-pressed="false">Estadio</button></div>
+            <p class="ex">Del disco sale el mundo que escojas, con tu mensaje y tu canción. Va incluido en el precio.</p>
+            <div class="chicos"><button type="button" id="son" aria-pressed="false">Escucharlo</button><button type="button" id="mov" hidden>Verlo girar</button></div></div>
+          <div class="pie-d"><p><b id="pre">$150</b><span id="pre-d">tu disco favorito</span></p><button type="submit" class="boton lleno" id="sigue">Siguiente</button></div>
+          <p class="copiado" id="cop" role="status"></p>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -287,7 +314,7 @@ footer a:hover{color:var(--amarillo)}
       <div class="pasos">
         <article class="paso"><img src="img/escoges.webp" alt="Mesa con muchos Disquitos de distintos álbumes y dos con fotos personales de portada" loading="lazy" width="1200" height="900"><span class="num">01</span><h3>Escoges el disco</h3><p>El álbum que más te gusta o tu propia foto como portada, con la canción que quieras.</p></article>
         <article class="paso"><img src="img/disco-fuera.webp" alt="Disquitos con el disco afuera del estuche, junto a su portada" loading="lazy" width="900" height="1200"><span class="num">02</span><h3>Lo armamos a mano</h3><p>Portada, contraportada con tracklist y el disco, cortados y armados pieza por pieza en Guadalajara.</p></article>
-        <article class="paso"><img src="img/acercas.webp" alt="Disquito junto a un celular que muestra la notificación de la canción sonando" loading="lazy" width="1200" height="900"><span class="num">03</span><h3>Lo acercas y suena</h3><p>Trae un chip NFC: lo acercas al celular y se abre tu canción. Sin apps raras ni códigos.</p></article>
+        <article class="paso"><img src="img/acercas.webp" alt="Disquito junto a un celular que muestra la notificación de la canción sonando" loading="lazy" width="1200" height="900"><span class="num">03</span><h3>Lo acercas y suena</h3><p>Trae un chip NFC: lo acercas al celular y se abre tu canción con el mundo que escogiste. Sin apps raras ni códigos.</p></article>
       </div>
     </div>
   </section>
@@ -325,6 +352,7 @@ footer a:hover{color:var(--amarillo)}
         <div class="flechas"><button type="button" id="ant" aria-label="Foto anterior">←</button><button type="button" id="sig" aria-label="Foto siguiente">→</button></div>
       </div>
       <div class="galeria" id="fotos" tabindex="0" aria-label="Fotos de Disquitos">
+        <figure><img src="img/mano-disco.webp" alt="Mano sosteniendo un Disquito abierto, con el disco afuera de su estuche transparente" loading="lazy" width="900" height="1200"><figcaption>se abre de verdad</figcaption></figure>
         <figure><img src="img/mano.webp" alt="Mano con un Disquito colgado de su argolla" loading="lazy" width="900" height="1200" style="object-position:50% 20%"><figcaption>con argolla y cadena</figcaption></figure>
         <figure><img src="img/abiertos.webp" alt="Tres Disquitos abiertos" loading="lazy" width="900" height="1200"><figcaption>portada y disco</figcaption></figure>
         <figure><img src="img/contra.webp" alt="Contraportada de un Disquito con su tracklist" loading="lazy" width="900" height="1200"><figcaption>hasta el tracklist</figcaption></figure>
@@ -339,7 +367,7 @@ footer a:hover{color:var(--amarillo)}
       <p class="hud">[track 05] <b>preguntas</b> / lo que siempre nos preguntan</p>
       <h2>Antes de <em>pedirlo</em></h2>
       <div class="preguntas">
-        <details><summary><span>01</span>¿Cómo suena?<i>+</i></summary><p>Cada Disquito trae un chip NFC con la liga de tu canción. Acercas el celular al estuche y se abre en tu app de música. En iPhone recientes basta con acercarlo; en Android hay que tener el NFC encendido.</p></details>
+        <details><summary><span>01</span>¿Cómo suena?<i>+</i></summary><p>Cada Disquito trae un chip NFC con la liga de tu canción. Acercas el celular al estuche, se abre su mundo con tu mensaje y de ahí tu canción en Spotify. En iPhone recientes basta con acercarlo; en Android hay que tener el NFC encendido.</p></details>
         <details><summary><span>02</span>¿Puedo poner mi propia foto?<i>+</i></summary><p>Sí. Nos mandas la foto y la canción, y en el tracklist van las fechas o los nombres que quieras. Cuesta $170 porque se diseña solo para ti. <a href="tu-foto/" style="color:var(--amarillo)">Aquí ves cómo quedaría con tu foto</a>.</p></details>
         <details><summary><span>03</span>¿Cómo lo recibo?<i>+</i></summary><p>En Guadalajara lo entregamos sin costo en puntos fijos. Si lo quieres en tu casa, va por Uber Flash o DiDi y el envío lo paga quien recibe.</p></details>
         <details><summary><span>04</span>¿Hacen para eventos?<i>+</i></summary><p>Sí, desde 30 piezas: boda, XV años o graduación, con el diseño de tu fiesta. <a href="eventos/" style="color:var(--amarillo)">Llena tus datos aquí</a> y te mandamos la cotización.</p></details>
@@ -372,6 +400,45 @@ footer a:hover{color:var(--amarillo)}
 <script>
 (() => {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ================= DISEÑA TU DISQUITO ================= */
+  {
+    const $ = (i) => document.getElementById(i), fijo = document.querySelector('.fijo');
+    let paso = 0, foto = null;
+    const precio = () => (foto ? 170 : 150);
+    const pinta = () => {
+      fijo.dataset.paso = paso; fijo.classList.toggle('abierto', paso > 0);
+      document.querySelectorAll('.pasitos button').forEach((b) => (+b.dataset.ir === paso ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+      $('sigue').textContent = paso === 3 ? 'Pedirlo así' : 'Siguiente';
+      $('pre').textContent = '$' + precio(); $('pre-d').textContent = foto ? 'con tu foto' : 'tu disco favorito';
+      $('ft').textContent = foto ? 'Cambiar la foto' : 'Poner mi foto'; $('sinfoto').hidden = !foto;
+      if (window.__paso) window.__paso(paso);
+    };
+    const ir = (n) => { paso = n; $('cop').textContent = ''; pinta(); };
+    document.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => ir(+b.dataset.ir)));
+    $('album').addEventListener('input', () => { if (window.__disco) window.__disco($('album').value); });
+    $('foto').addEventListener('change', async () => {
+      const f = $('foto').files[0]; if (!f) return;
+      try {
+        const im = await createImageBitmap(f), k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        foto = c; if (window.__foto) window.__foto(c); pinta();
+      } catch (e) { $('cop').textContent = 'Esa imagen no se pudo abrir. Prueba con una JPG o PNG.'; }
+      $('foto').value = '';
+    });
+    $('sinfoto').addEventListener('click', () => { foto = null; if (window.__foto) window.__foto(null); pinta(); $('ft').parentElement.focus?.(); });
+    $('disena').addEventListener('submit', async (e) => {
+      e.preventDefault(); if (paso < 3) { ir(paso + 1); return; }
+      const v = (i) => $(i).value.trim(), m = document.querySelector('[data-m][aria-pressed=true]').textContent;
+      const txt = ['Hola, quiero este Disquito ($' + precio() + '):', 'Portada: ' + (foto ? 'mi foto, se las mando por aquí' + (v('album') ? '. Que diga: ' + v('album') : '') : v('album') || '(se las digo por aquí)'), 'Mensaje: ' + (v('msg') || '(sin mensaje)'), 'Canción: ' + (v('cancion') || '(se las digo por aquí)'), 'Mundo: ' + m].join('\n');
+      try { await navigator.clipboard.writeText(txt); $('cop').textContent = 'Tu pedido quedó copiado. Pégalo en el mensaje de Instagram.'; } catch (x) { $('cop').textContent = txt.replace(/\n/g, ' · '); }
+      window.open('https://ig.me/m/disquito.gdl', '_blank', 'noopener');
+    });
+    document.addEventListener('tor', pinta); pinta();
+  }
+  /* el 3D se carga después de lo demás; mientras, se ve la foto fija */
+  const carga3d = () => { const s = document.createElement('script'); s.src = 'mundo/tornamesa.js'; document.body.append(s); };
+  if (document.readyState === 'complete') carga3d(); else addEventListener('load', carga3d);
   const cel = matchMedia('(max-width: 760px)').matches;
   const raiz = document.documentElement;
   const guarda = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -483,6 +550,7 @@ footer a:hover{color:var(--amarillo)}
     document.getElementById('mover').addEventListener('click', () => {
       guarda('disq-mover', '1'); aviso.hidden = true;
       raiz.classList.add('mover');
+      const mv = document.getElementById('mov'); if (mv.onclick) mv.onclick();
       document.querySelectorAll('[data-barrido]').forEach((s) => { if (s.getBoundingClientRect().top > innerHeight * 0.3) s.classList.remove('visto'); });
       inicio.classList.remove('listo'); void inicio.offsetWidth;
       arranca();
