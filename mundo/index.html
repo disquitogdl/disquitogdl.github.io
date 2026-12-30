@@ -6,20 +6,20 @@
 *{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden;background:#08070b;color:var(--tx);font:400 16px/1.45 "Space Grotesk",system-ui,sans-serif}
 #lienzo{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#lienzo:active{cursor:grabbing}
 .marca{position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;font:800 24px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;pointer-events:none}.marca svg{width:32px;height:38px}
-#panel{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:16px;padding:16px;border-radius:24px;background:#131419b8;-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid #ffffff26;box-shadow:0 16px 48px #0009}
-h1{margin:0;font-size:22px;line-height:1.2;font-weight:700;text-wrap:balance}p{margin:0;color:var(--mut)}
+#panel{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:16px;padding:16px;border-radius:24px;background:#131419e6;border:1px solid #ffffff26;box-shadow:0 16px 48px #0009}
+h1{margin:0;font-size:24px;line-height:1.2;font-weight:700;text-wrap:balance}p{margin:0;color:var(--mut)}
 .mu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;min-height:48px;border-radius:14px;background:#ffffff17;font-weight:600;padding:0 12px}
 .mu button[aria-pressed=true]{background:var(--tx);color:#131419}
-label{display:grid;gap:8px;font-size:15px;color:var(--mut)}input{width:100%;min-height:48px;border-radius:14px;border:1px solid #ffffff33;background:#0006;padding:0 14px;color:var(--tx)}
+label{display:grid;gap:8px;font-size:16px;color:var(--mut)}input{width:100%;min-height:48px;border-radius:14px;border:1px solid #ffffff33;background:#0006;padding:0 16px;color:var(--tx)}
 .ac{display:grid;grid-template-columns:1fr auto;gap:8px}#pon{background:var(--am);color:#131419;font-weight:700}#mov{grid-column:1/-1}
 :focus-visible{outline:3px solid var(--am);outline-offset:2px}
 .n{position:fixed;right:20px;top:calc(22px + env(safe-area-inset-top,0px));width:26px;color:#ffffff8c;pointer-events:none}
-@media(min-width:900px){#panel{left:40px;right:auto;bottom:auto;top:50%;transform:translateY(-50%);width:368px;padding:24px;gap:24px}h1{font-size:30px}.marca{left:40px;top:32px;font-size:28px}.n{right:40px;top:36px}}
-@media(max-width:899px){#panel p{display:none}#panel{gap:12px}h1{font-size:19px}}
+@media(min-width:900px){#panel{left:40px;right:auto;bottom:auto;top:50%;transform:translateY(-50%);width:368px;padding:24px;gap:24px}h1{font-size:32px}.marca{left:40px;top:32px;font-size:32px}.n{right:40px;top:36px}}
+@media(max-width:899px){#panel p{display:none}#panel{gap:12px}h1{font-size:20px}}
 @media(max-height:620px) and (max-width:899px){h1{display:none}}
-@media(max-height:519px) and (max-width:899px) and (min-width:560px){#panel{right:auto;width:320px;bottom:12px}.marca{font-size:20px;top:10px}.marca svg{width:26px;height:30px}#panel{padding:12px;gap:10px}}
-.sg{display:none}.regalo .mu,.regalo #lb,.regalo .crea{display:none}.regalo h1{font-size:26px}.sg.on{display:grid;place-items:center;min-height:48px;border-radius:14px;background:#1ed760;color:#06210f;font-weight:700;text-decoration:none;padding:0 16px;text-align:center}
+@media(max-height:519px) and (max-width:899px) and (min-width:560px){#panel{right:auto;width:320px;bottom:12px}.marca{font-size:20px;top:10px}.marca svg{width:26px;height:30px}#panel{padding:12px;gap:8px}}
+.sg{display:none}.regalo .mu,.regalo #lb,.regalo .crea{display:none}.regalo h1{font-size:24px}.sg.on{display:grid;place-items:center;min-height:48px;border-radius:14px;background:#1ed760;color:#06210f;font-weight:700;text-decoration:none;padding:0 16px;text-align:center}
 .crea{display:none}.creando .crea{display:grid;gap:8px}.crea small{font-size:14px;color:var(--mut)}.crea small.mal{color:#ff9d8a}#copia{background:var(--am);color:#131419}.creando #pon{background:#ffffff17;color:inherit}.marca{pointer-events:auto;color:inherit;text-decoration:none}
 </style></head><body>
 <canvas id="lienzo" aria-label="Tornamesa en 3D. Arrastra para girarla."></canvas>
