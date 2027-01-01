@@ -54,15 +54,15 @@ img{display:block;max-width:100%;height:auto}
 @keyframes humo{to{transform:translate3d(2%,-2%,0) scale(1.05)}}
 
 /* ---------- intro: el disco arranca y dispara las luces ---------- */
-#carga{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--tinta);transition:opacity .7s ease}
+#carga{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--tinta);transition:opacity .35s ease}
 #carga.fuera{opacity:0;pointer-events:none}
 #carga .cd{width:min(46vmin,340px);aspect-ratio:1;border-radius:50%;transform:scale(.2) rotate(0);opacity:0;
   background:radial-gradient(circle,var(--tinta) 0 7%,#e6e6ea 7.5% 9.5%,rgba(255,255,255,.18) 10% 18%,transparent 18.5%),
     conic-gradient(from 20deg,var(--rosa),var(--cielo),var(--menta),var(--amarillo),var(--coral),var(--rosa));
-  box-shadow:0 0 90px rgba(var(--rgb-rosa),.45);animation:arranca 1.5s cubic-bezier(.3,0,.2,1) forwards}
+  box-shadow:0 0 90px rgba(var(--rgb-rosa),.45);animation:arranca .8s cubic-bezier(.3,0,.2,1) forwards}
 #carga .cd::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,rgba(0,0,0,.06) 3px 4px)}
 @keyframes arranca{0%{opacity:0;transform:scale(.2) rotate(0)}30%{opacity:1}100%{opacity:1;transform:scale(1) rotate(900deg)}}
-#carga.vuela .cd{animation:vuela .7s cubic-bezier(.6,0,.4,1) forwards}
+#carga.vuela .cd{animation:vuela .4s cubic-bezier(.6,0,.4,1) forwards}
 @keyframes vuela{from{transform:scale(1) rotate(900deg)}to{transform:scale(.3) translate(60vw,-10vh) rotate(1260deg);opacity:0}}
 #carga p{position:absolute;bottom:14vh;font:400 12px var(--mono);color:var(--tenue);letter-spacing:.2em;text-transform:uppercase}
 @keyframes gira{to{transform:rotate(360deg)}}
@@ -101,12 +101,12 @@ section{position:relative;padding:clamp(88px,13vh,152px) clamp(16px,6vw,96px)}
 .hud b{color:var(--amarillo);font-weight:600}
 h2{font:700 clamp(32px,3.4vw,48px)/1.1 var(--sans);letter-spacing:-.015em;margin-bottom:32px;text-wrap:balance;max-width:22ch}
 h2 em{font-style:normal;color:var(--amarillo)}
-[data-barrido] .contenido{clip-path:inset(0 0 100% 0);transition:clip-path 1.25s cubic-bezier(.65,0,.25,1)}
+[data-barrido] .contenido{clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.3,.6,.3,1)}
 [data-barrido].visto .contenido{clip-path:inset(0 0 0 0)}
 [data-barrido]::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:5;opacity:0;pointer-events:none;
   background:linear-gradient(90deg,transparent,var(--coral) 15%,var(--amarillo) 35%,#fff 50%,var(--amarillo) 65%,var(--coral) 85%,transparent);
   box-shadow:0 0 18px 3px rgba(var(--rgb-acento),.55),0 0 60px 8px rgba(var(--rgb-coral),.2)}
-[data-barrido].visto::before{animation:barre 1.25s cubic-bezier(.65,0,.25,1) forwards}
+[data-barrido].visto::before{animation:barre .55s cubic-bezier(.3,.6,.3,1) forwards}
 @keyframes barre{0%{top:0;opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
 
 /* ---------- hero ---------- */
@@ -143,7 +143,7 @@ h2 em{font-style:normal;color:var(--amarillo)}
 .pasitos button:focus-visible,.quita:focus-visible,.chicos button:focus-visible{outline:2px solid var(--amarillo);outline-offset:3px}
 .nombre{position:relative;margin:0 0 24px -.03em;font:400 clamp(64px,8.4vw,128px)/.9 var(--display);text-transform:uppercase;letter-spacing:.01em}
 .nombre .l{display:inline-block;color:#2a2a33;text-shadow:none}
-.listo .nombre .l{animation:enciende .9s steps(1,end) forwards;animation-delay:calc(var(--i)*.11s)}
+.listo .nombre .l{animation:enciende .6s steps(1,end) forwards;animation-delay:calc(var(--i)*.05s)}
 @keyframes enciende{0%{color:#2a2a33}20%{color:var(--amarillo);text-shadow:0 0 18px rgba(var(--rgb-acento),.9)}30%{color:#2a2a33;text-shadow:none}45%{color:var(--amarillo);text-shadow:0 0 18px rgba(var(--rgb-acento),.9)}55%{color:#3a3a44;text-shadow:none}
   100%{color:var(--texto);text-shadow:0 0 2px rgba(255,255,255,.4),0 0 26px rgba(var(--rgb-acento),.45)}}
 .listo .nombre .l.o{animation-name:enciendeO}
@@ -159,9 +159,9 @@ h2 em{font-style:normal;color:var(--amarillo)}
 .boton.borde:hover{border-color:var(--amarillo);color:var(--amarillo)}
 .boton:focus-visible{outline:2px solid var(--amarillo);outline-offset:3px}
 
-.aparece{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.aparece{opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease}
 .listo .aparece{opacity:1;transform:none}
-.listo .aparece.d1{transition-delay:.9s}.listo .aparece.d2{transition-delay:1.1s}.listo .aparece.d3{transition-delay:1.3s}.listo .aparece.d4{transition-delay:.4s}
+.listo .aparece.d1{transition-delay:.1s}.listo .aparece.d2{transition-delay:.18s}.listo .aparece.d3{transition-delay:.26s}
 
 /* ---------- pasos ---------- */
 .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px;background:var(--linea);border:1px solid var(--linea)}
@@ -321,9 +321,9 @@ footer a:hover{color:var(--amarillo)}
       <p class="hud">[track 01] <b>cómo funciona</b> / tres pasos</p>
       <h2>Del disco a tus <em>llaves</em></h2>
       <div class="pasos">
-        <article class="paso"><img src="img/escoges.webp" alt="Mesa con muchos Disquitos de distintos álbumes y dos con fotos personales de portada" loading="lazy" width="1200" height="900"><span class="num">01</span><h3>Escoges el disco</h3><p>El álbum que más te gusta o tu propia foto como portada, con la canción que quieras.</p></article>
-        <article class="paso"><img src="img/disco-fuera.webp" alt="Disquitos con el disco afuera del estuche, junto a su portada" loading="lazy" width="900" height="1200"><span class="num">02</span><h3>Lo armamos a mano</h3><p>Portada, contraportada con tracklist y el disco, cortados y armados pieza por pieza en Guadalajara.</p></article>
-        <article class="paso"><img src="img/acercas.webp" alt="Disquito junto a un celular que muestra la notificación de la canción sonando" loading="lazy" width="1200" height="900"><span class="num">03</span><h3>Lo acercas y suena</h3><p>Trae un chip NFC: lo acercas al celular y se abre tu canción con el mundo que escogiste. Sin apps raras ni códigos.</p></article>
+        <article class="paso"><img src="img/escoges.webp" srcset="img/escoges-640.webp 640w, img/escoges.webp 1200w" sizes="(max-width:760px) 92vw, 420px" alt="Mesa con muchos Disquitos de distintos álbumes y dos con fotos personales de portada" loading="lazy" decoding="async" style="background:#5c4443" width="1200" height="900"><span class="num">01</span><h3>Escoges el disco</h3><p>El álbum que más te gusta o tu propia foto como portada, con la canción que quieras.</p></article>
+        <article class="paso"><img src="img/disco-fuera.webp" srcset="img/disco-fuera-640.webp 640w, img/disco-fuera.webp 900w" sizes="(max-width:760px) 92vw, 420px" alt="Disquitos con el disco afuera del estuche, junto a su portada" loading="lazy" decoding="async" style="background:#5c4c46" width="900" height="1200"><span class="num">02</span><h3>Lo armamos a mano</h3><p>Portada, contraportada con tracklist y el disco, cortados y armados pieza por pieza en Guadalajara.</p></article>
+        <article class="paso"><img src="img/acercas.webp" srcset="img/acercas-640.webp 640w, img/acercas.webp 1200w" sizes="(max-width:760px) 92vw, 420px" alt="Disquito junto a un celular que muestra la notificación de la canción sonando" loading="lazy" decoding="async" style="background:#714236" width="1200" height="900"><span class="num">03</span><h3>Lo acercas y suena</h3><p>Trae un chip NFC: lo acercas al celular y se abre tu canción con el mundo que escogiste. Sin apps raras ni códigos.</p></article>
       </div>
     </div>
   </section>
@@ -333,10 +333,10 @@ footer a:hover{color:var(--amarillo)}
       <p class="hud">[track 02] <b>de cerca</b> / piezas reales</p>
       <h2>Chiquito, pero <em>completo</em></h2>
       <div class="detalles">
-        <figure><img src="img/det-disco.webp" alt="Disquito abierto con su disco estampado dentro del estuche" loading="lazy" width="900" height="900"><figcaption>El disco va adentro<small>Estampado con el arte del álbum, como el original.</small></figcaption></figure>
-        <figure><img src="img/det-lomo.webp" alt="Estuche abierto con el lomo impreso con el nombre del artista y del disco" loading="lazy" width="900" height="900"><figcaption>Hasta el lomo<small>Artista y nombre del disco en la orilla del estuche.</small></figcaption></figure>
-        <figure><img src="img/det-argolla.webp" alt="Disco del llavero colgando de su argolla y mosquetón sobre la mano" loading="lazy" width="900" height="900"><figcaption>Listo para tus llaves<small>Con argolla y mosquetón para colgarlo donde quieras.</small></figcaption></figure>
-        <figure class="ancho"><img src="img/coleccion.webp" alt="Tres Disquitos cerrados en fila sobre una mesa negra" loading="lazy" width="1200" height="488"><figcaption>Arma tu colección<small>Uno por cada disco que te marcó.</small></figcaption></figure>
+        <figure><img src="img/det-disco.webp" srcset="img/det-disco-640.webp 640w, img/det-disco.webp 900w" sizes="(max-width:760px) 92vw, 420px" alt="Disquito abierto con su disco estampado dentro del estuche" loading="lazy" decoding="async" style="background:#c67e65" width="900" height="900"><figcaption>El disco va adentro<small>Estampado con el arte del álbum, como el original.</small></figcaption></figure>
+        <figure><img src="img/det-lomo.webp" srcset="img/det-lomo-640.webp 640w, img/det-lomo.webp 900w" sizes="(max-width:760px) 92vw, 420px" alt="Estuche abierto con el lomo impreso con el nombre del artista y del disco" loading="lazy" decoding="async" style="background:#504d4a" width="900" height="900"><figcaption>Hasta el lomo<small>Artista y nombre del disco en la orilla del estuche.</small></figcaption></figure>
+        <figure><img src="img/det-argolla.webp" srcset="img/det-argolla-640.webp 640w, img/det-argolla.webp 900w" sizes="(max-width:760px) 92vw, 420px" alt="Disco del llavero colgando de su argolla y mosquetón sobre la mano" loading="lazy" decoding="async" style="background:#765c4b" width="900" height="900"><figcaption>Listo para tus llaves<small>Con argolla y mosquetón para colgarlo donde quieras.</small></figcaption></figure>
+        <figure class="ancho"><img src="img/coleccion.webp" srcset="img/coleccion-640.webp 640w, img/coleccion.webp 1200w" sizes="(max-width:760px) 92vw, 420px" alt="Tres Disquitos cerrados en fila sobre una mesa negra" loading="lazy" decoding="async" style="background:#655954" width="1200" height="488"><figcaption>Arma tu colección<small>Uno por cada disco que te marcó.</small></figcaption></figure>
       </div>
     </div>
   </section>
@@ -361,12 +361,12 @@ footer a:hover{color:var(--amarillo)}
         <div class="flechas"><button type="button" id="ant" aria-label="Foto anterior">←</button><button type="button" id="sig" aria-label="Foto siguiente">→</button></div>
       </div>
       <div class="galeria" id="fotos" tabindex="0" aria-label="Fotos de Disquitos">
-        <figure><img src="img/mano-disco.webp" alt="Mano sosteniendo un Disquito abierto, con el disco afuera de su estuche transparente" loading="lazy" width="900" height="1200"><figcaption>se abre de verdad</figcaption></figure>
-        <figure><img src="img/mano.webp" alt="Mano con un Disquito colgado de su argolla" loading="lazy" width="900" height="1200" style="object-position:50% 20%"><figcaption>con argolla y cadena</figcaption></figure>
-        <figure><img src="img/abiertos.webp" alt="Tres Disquitos abiertos" loading="lazy" width="900" height="1200"><figcaption>portada y disco</figcaption></figure>
-        <figure><img src="img/contra.webp" alt="Contraportada de un Disquito con su tracklist" loading="lazy" width="900" height="1200"><figcaption>hasta el tracklist</figcaption></figure>
-        <figure><img src="img/regalo.webp" alt="Dos Disquitos en una caja de regalo con papel china" loading="lazy" width="558" height="755"><figcaption>para regalar</figcaption></figure>
-        <figure><img src="img/llaves.webp" alt="Disquito colgado de unas llaves junto a un café" loading="lazy" width="557" height="755"><figcaption>en tus llaves</figcaption></figure>
+        <figure><img src="img/mano-disco.webp" srcset="img/mano-disco-640.webp 640w, img/mano-disco.webp 900w" sizes="(max-width:760px) 92vw, 420px" alt="Mano sosteniendo un Disquito abierto, con el disco afuera de su estuche transparente" loading="lazy" decoding="async" style="background:#836a59" width="900" height="1200"><figcaption>se abre de verdad</figcaption></figure>
+        <figure><img src="img/mano.webp" srcset="img/mano-640.webp 640w, img/mano.webp 900w" sizes="(max-width:760px) 92vw, 420px" alt="Mano con un Disquito colgado de su argolla" loading="lazy" decoding="async" style="background:#7b5e4d;object-position:50% 20%" width="900" height="1200"><figcaption>con argolla y cadena</figcaption></figure>
+        <figure><img src="img/abiertos.webp" srcset="img/abiertos-640.webp 640w, img/abiertos.webp 900w" sizes="(max-width:760px) 92vw, 420px" alt="Tres Disquitos abiertos" loading="lazy" decoding="async" style="background:#5b4c47" width="900" height="1200"><figcaption>portada y disco</figcaption></figure>
+        <figure><img src="img/contra.webp" srcset="img/contra-640.webp 640w, img/contra.webp 900w" sizes="(max-width:760px) 92vw, 420px" alt="Contraportada de un Disquito con su tracklist" loading="lazy" decoding="async" style="background:#7f6453" width="900" height="1200"><figcaption>hasta el tracklist</figcaption></figure>
+        <figure><img src="img/regalo.webp" srcset="img/regalo-640.webp 558w, img/regalo.webp 558w" sizes="(max-width:760px) 92vw, 420px" alt="Dos Disquitos en una caja de regalo con papel china" loading="lazy" decoding="async" style="background:#956a51" width="558" height="755"><figcaption>para regalar</figcaption></figure>
+        <figure><img src="img/llaves.webp" srcset="img/llaves-640.webp 557w, img/llaves.webp 557w" sizes="(max-width:760px) 92vw, 420px" alt="Disquito colgado de unas llaves junto a un café" loading="lazy" decoding="async" style="background:#8e6750" width="557" height="755"><figcaption>en tus llaves</figcaption></figure>
       </div>
     </div>
   </section>
@@ -529,6 +529,9 @@ footer a:hover{color:var(--amarillo)}
   /* el 3D se carga después de lo demás; mientras, se ve la foto fija */
   const carga3d = () => { const s = document.createElement('script'); s.src = 'mundo/tornamesa.js'; document.body.append(s); };
   if (document.readyState === 'complete') carga3d(); else addEventListener('load', carga3d);
+  /* en cuanto la portada está lista, las demás fotos se bajan solas: al bajar ya están */
+  const adelanta = () => document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.fetchPriority = 'low'; i.loading = 'eager'; });
+  document.addEventListener('tor', () => setTimeout(adelanta, 200), { once: true }); addEventListener('load', () => setTimeout(adelanta, 3500));
   const cel = matchMedia('(max-width: 760px)').matches;
   const raiz = document.documentElement;
   const guarda = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
@@ -582,7 +585,7 @@ footer a:hover{color:var(--amarillo)}
     cx.globalCompositeOperation = 'lighter';
     if (modo === 'abanico') {
       /* el disco agarra vuelo y, ya rápido, dispara las luces desde su centro, girando con él */
-      const k = Math.max(0, Math.min((t - 0.6) / 0.9, 1));
+      const k = Math.max(0, Math.min((t - 0.3) / 0.4, 1));
       if (k > 0) {
         const rayos = cel ? 10 : 16;
         for (let i = 0; i < rayos; i++) {
@@ -618,13 +621,13 @@ footer a:hover{color:var(--amarillo)}
 
   function despuesDeCarga() {
     carga.classList.add('vuela');
-    setTimeout(() => { carga.classList.add('fuera'); modo = 'haces'; cv.classList.remove('frente'); inicio.classList.add('listo'); toca.classList.add('on'); }, 450);
+    setTimeout(() => { carga.classList.add('fuera'); modo = 'haces'; cv.classList.remove('frente'); inicio.classList.add('listo'); toca.classList.add('on'); }, 250);
   }
 
   function arranca() {
     const io = new IntersectionObserver((ents) => {
       for (const e of ents) if (e.isIntersecting) e.target.classList.add('visto');
-    }, { threshold: 0.22 });
+    }, { rootMargin: '0px 0px 12% 0px' });
     document.querySelectorAll('[data-barrido]').forEach((s) => io.observe(s));
     /* los láseres se pintan a 30 cuadros y solo si se ven: la portada los tapa por completo */
     let ult = 0;
@@ -656,7 +659,8 @@ footer a:hover{color:var(--amarillo)}
   }
   if (quieto) raiz.classList.add('mover');
   arranca();
-  setTimeout(despuesDeCarga, 1700);
+  let vista = false; try { vista = sessionStorage.getItem('disq-intro') === '1'; sessionStorage.setItem('disq-intro', '1'); } catch (e) { /* sin memoria: se ve la intro */ }
+  if (vista) { carga.style.transition = 'none'; carga.classList.add('fuera'); modo = 'haces'; cv.classList.remove('frente'); inicio.classList.add('listo'); toca.classList.add('on'); } else setTimeout(despuesDeCarga, 900);
 })();
 </script>
 </body>
